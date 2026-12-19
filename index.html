@@ -215,6 +215,16 @@ textarea{min-height:80px;resize:vertical}
 }
 .mobile-only,.fab,.nav button.mobile-only{display:none}
 .fab[hidden]{display:none!important}
+.qcost{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--surface)}.qline{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.qline.tot{border-top:1px solid var(--line);margin-top:6px;padding-top:9px;font-weight:600}
+.wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.wk>div{display:flex;flex-direction:column;gap:2px;min-width:0}.wk b{font-size:20px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pos{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}.cart{position:sticky;top:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:6px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);min-height:120px}
+.tile:active{transform:scale(.98)}.tile.out{opacity:.45;cursor:not-allowed}.tile img,.tile .tph{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;background:var(--sunk)}.tile .tph{display:grid;place-items:center;color:var(--muted);font-weight:600}
+.tile .tn{font-weight:600;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.tile .tm{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.tile .tv{display:flex;gap:4px}.tile .tv .sw{width:14px;height:14px}
+.cline{display:flex;justify-content:space-between;align-items:center;gap:10px}.ctot{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:18px}.ctot b{font-size:24px}
+@media (max-width:860px){.pos{grid-template-columns:minmax(0,1fr)}.cart{position:static;order:-1}.tiles{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}}
+@media (max-width:720px){.btn.sm{min-height:38px;padding-inline:12px}.xbtn{min-height:40px;display:inline-flex;align-items:center}button.tag.f{min-height:36px}.tagin .tag button{min-width:28px;min-height:28px}}
 .menu{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .menu button{display:flex;align-items:center;gap:14px;padding:14px 16px;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);text-align:left;font:inherit;cursor:pointer;min-height:60px}
 .menu button:first-child{border-top:0}.menu button:active{background:var(--sunk)}
@@ -226,9 +236,9 @@ textarea{min-height:80px;resize:vertical}
 .vname{display:inline-flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vtot{text-align:right}
 .vchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.vchip{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:2px 8px 2px 4px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
 .vchip .sw{width:12px;height:12px}.vchip.out{opacity:.55}.vchip.out b{color:var(--bad)}
-.mat.vrow{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) auto}.mat.vrow input[type=color]{width:44px;height:38px;padding:2px;border-radius:8px}
+.mat.vrow{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 64px auto}.mat.vrow input[type=color]{width:44px;height:38px;padding:2px;border-radius:8px}
 .mat.oitem{grid-template-columns:minmax(0,1fr) 70px 90px auto}.mat.oitem [data-ov]{grid-column:1/-1;order:5}
-@media (max-width:560px){.mat.vrow{grid-template-columns:44px minmax(0,1fr) auto}.mat.vrow [data-vsp]{grid-column:2/3}}
+@media (max-width:560px){.mat.vrow{grid-template-columns:44px minmax(0,1fr) 64px auto}.mat.vrow [data-vn]{grid-column:2/5}.mat.vrow [data-vdel]{grid-column:5;grid-row:1}.mat.vrow [data-vsp]{grid-column:2/4}}
 .tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;line-height:1.2;padding:3px 9px;border-radius:999px;background:var(--sunk);color:var(--muted);border:1px solid transparent;white-space:nowrap}
 .tag.aud{background:transparent;border-color:var(--line);color:var(--ink)}
 .tag.cls{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:600}
@@ -243,7 +253,7 @@ button.tag.f.on{background:var(--accent);color:var(--accent-ink,#fff)}
 .tagin .tag{color:var(--ink)}.tagin .tag button{border:0;background:none;color:var(--muted);cursor:pointer;padding:0 0 0 2px;font-size:13px;line-height:1}
 .tagsug{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}.tagsug button.tag{cursor:pointer;font:inherit;font-size:12px;border-style:dashed;border-color:var(--line);background:transparent}
 body.ro .ro-hide{display:none!important}
-body.ro [data-poedit],body.ro [data-porecv],body.ro [data-supedit],body.ro [data-supstep],body.ro [data-supcount],body.ro [data-reo],body.ro [data-jup],body.ro [data-jdown],body.ro [data-jprint],body.ro [data-jedit],body.ro [data-sug],body.ro [data-cdel],body.ro [data-wd],body.ro [data-mdone],body.ro [data-medit],body.ro [data-act="savePH"],body.ro #ph_start,body.ro [data-inv-hide],body.ro [data-edite],body.ro [data-estop],body.ro .fab,body.ro [data-act]:not([data-act="syncNow"]):not([data-act="syncOff"]):not([data-act="export"]),body.ro [data-step],body.ro [data-sell],body.ro [data-adjp],body.ro [data-editp],body.ro [data-print],body.ro [data-edits],body.ro [data-adj],body.ro [data-edito],body.ro [data-delpr],body.ro [data-note],body.ro [data-editn],body.ro [data-restore],body.ro .ro-hide{display:none!important}
+body.ro [data-qacc],body.ro [data-qstatus],body.ro [data-act="newQuote"],body.ro [data-act="exportStore"],body.ro .pos,body.ro [data-act="endEvent"],body.ro [data-poedit],body.ro [data-porecv],body.ro [data-supedit],body.ro [data-supstep],body.ro [data-supcount],body.ro [data-reo],body.ro [data-jup],body.ro [data-jdown],body.ro [data-jprint],body.ro [data-jedit],body.ro [data-sug],body.ro [data-cdel],body.ro [data-wd],body.ro [data-mdone],body.ro [data-medit],body.ro [data-act="savePH"],body.ro #ph_start,body.ro [data-inv-hide],body.ro [data-edite],body.ro [data-estop],body.ro .fab,body.ro [data-act]:not([data-act="syncNow"]):not([data-act="syncOff"]):not([data-act="export"]),body.ro [data-step],body.ro [data-sell],body.ro [data-adjp],body.ro [data-editp],body.ro [data-print],body.ro [data-edits],body.ro [data-adj],body.ro [data-edito],body.ro [data-delpr],body.ro [data-note],body.ro [data-editn],body.ro [data-restore],body.ro .ro-hide{display:none!important}
 body.ro [data-res],body.ro [data-paid],body.ro [data-count],body.ro [data-ostatus],body.ro .ro-lock{pointer-events:none}
 body.ro [data-count]{border-color:transparent;background:transparent}
 .sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -307,9 +317,9 @@ body.ro [data-count]{border-color:transparent;background:transparent}
 
 <script>
 (() => {
-const KEYS = ["products","spools","prints","orders","moves","fil","edits","expenses","maint","plan","supplies","smoves","pos","ideas","lessons","settings","trash"];
-const APP_VERSION = "2026.11.27a";
-const blank = () => ({products:[],spools:[],prints:[],orders:[],moves:[],fil:[],edits:[],expenses:[],maint:[],plan:[],supplies:[],smoves:[],pos:[],ideas:[],lessons:[],settings:{hour:2,energy:0.2,wear:0,failAllow:true,workspace:"WAV",currency:"SAR",feePct:0,packaging:0,targetMargin:50},trash:[]});
+const KEYS = ["products","spools","prints","orders","moves","fil","edits","expenses","maint","plan","supplies","smoves","pos","quotes","events","ideas","lessons","settings","trash"];
+const APP_VERSION = "2026.12.19a";
+const blank = () => ({products:[],spools:[],prints:[],orders:[],moves:[],fil:[],edits:[],expenses:[],maint:[],plan:[],supplies:[],smoves:[],pos:[],quotes:[],events:[],ideas:[],lessons:[],settings:{hour:2,energy:0.2,wear:0,failAllow:true,workspace:"WAV",currency:"SAR",feePct:0,packaging:0,targetMargin:50},trash:[]});
 let S = blank();
 let view = "home", db = null, mode = "local", loaded = false, filter = {};
 const LS = "wav-app-v1";
@@ -433,7 +443,7 @@ function mergeState(Lc, Rc){
   const tmap = new Map(); [...Rm.trash, ...L.trash].forEach(t => tmap.set(t.id, t));
   const deadAt = {}; tmap.forEach(t => { const id = t.record && t.record.id; if (id) deadAt[id] = Math.max(deadAt[id]||0, Date.parse(t.deletedAt)||0); });
   const alive = x => x && (!(x.id in deadAt) || (Date.parse(x._restoredAt)||0) > deadAt[x.id]);
-  ["products","spools","prints","orders","moves","fil","edits","expenses","maint","plan","supplies","smoves","pos","ideas","lessons"].forEach(k => {
+  ["products","spools","prints","orders","moves","fil","edits","expenses","maint","plan","supplies","smoves","pos","quotes","events","ideas","lessons"].forEach(k => {
     const m = new Map(); Rm[k].forEach(x => m.set(x.id, x)); L[k].forEach(x => m.set(x.id, x));
     const seen = new Set(), list = [];
     L[k].forEach(x => { if (!seen.has(x.id)){ seen.add(x.id); list.push(m.get(x.id)); } });
@@ -681,8 +691,11 @@ const isDeveloping = p => ["idea","dev","both"].includes(stageOf(p));
 const catOf = p => ["idea","dev"].includes(stageOf(p)) ? "prototype" : "final";
 const catPill = p => { const st = stageInfo(p); return ` <span class="pill ${st[3]}" style="vertical-align:1px">${st[1]}</span>`; };
 function restockPlan(){
-  return S.products.filter(p => isSelling(p)).map(p => { const need = Math.max(0, n(p.min) - available(p)); return {p, need}; }).filter(x=>x.need>0)
-    .map(x => ({...x, minutes:n(x.p.minutes)*x.need, mats:unitGrams(x.p).map(m=>({spoolId:m.spoolId, grams:m.grams*x.need}))}));
+  const out = [];
+  S.products.filter(p => isSelling(p)).forEach(p => {
+    if (hasVar(p) && p.variants.some(v => n(v.min) > 0)) p.variants.forEach(v => { const need = Math.max(0, n(v.min) - (vQty(p, v.id) - reserved(p.id, v.id))); if (need > 0) out.push({p, v:v.id, need}); });
+    else { const need = Math.max(0, n(p.min) - available(p)); if (need > 0) out.push({p, v:"", need}); } });
+  return out.map(x => ({...x, minutes:n(x.p.minutes)*x.need, mats:unitGramsV(x.p, x.v).map(m=>({spoolId:m.spoolId, grams:m.grams*x.need}))}));
 }
 function logPrint(rec){
   const ordId = String(rec.product||"").startsWith("order:") ? rec.product.slice(6) : null, ord = ordId ? S.orders.find(o => o.id === ordId) : null;
@@ -755,7 +768,7 @@ const spoolOptions = sel => S.spools.map(s => `<option value="${s.id}" ${s.id===
 
 /* ---------- nav ---------- */
 const VIEWS = [
-  ["home","Overview"],["stock","Inventory"],["orders","Orders"],["reports","Sales"],["expenses","Expenses"],["plan","Planning"],["printer","Printer"],["products","Products"],["prints","Print log"],["spools","Filament"],["purchases","Purchasing"],
+  ["home","Overview"],["stock","Inventory"],["orders","Orders"],["customers","Customers"],["event","Event sales"],["reports","Sales"],["expenses","Expenses"],["plan","Planning"],["printer","Printer"],["products","Products"],["prints","Print log"],["spools","Filament"],["purchases","Purchasing"],
   ["notes","Ideas & lessons"],["settings","Settings"]
 ];
 function counts(k){
@@ -768,6 +781,8 @@ function counts(k){
   if (k==="expenses") return "";
   if (k==="printer") return S.maint.length ? (maintDue().filter(x=>x.due).length || "") : "";
   if (k==="plan") return openJobs().length || "";
+  if (k==="event") return curEvent() ? "Live" : "";
+  if (k==="customers") return "";
   if (k==="purchases") return S.pos.filter(poOpen).length || "";
   return "";
 }
@@ -776,6 +791,7 @@ const ICON = {
   stock:'<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',
   orders:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
   prints:'<path d="M5 20h14M7 20v-4h10v4M9 16V6l3-3 3 3v10"/>',
+  customers:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/>', event:'<path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM4 9c0 1.7 1.8 3 4 3s4-1.3 4-3c0 1.7 1.8 3 4 3s4-1.3 4-3M10 20v-5h4v5"/>',
   more:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
   reports:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', expenses:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
   plan:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/>', printer:'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',
@@ -783,7 +799,7 @@ const ICON = {
   purchases:'<path d="M3 4h2l2.5 11h11L21 7H6.5"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>', notes:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
   settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
 };
-const MENU = [["Selling", [["reports","Sales and profit"],["expenses","Running costs and purchases"]]],
+const MENU = [["Selling", [["customers","Who buys and how often"],["event","Quick till for bazaars"],["reports","Sales and profit"],["expenses","Running costs and purchases"]]],
   ["Making", [["products","Recipes, cost and price"],["plan","Production queue and capacity"],["printer","Printer care and maintenance"],["spools","Spools and what's left"],["purchases","Purchase orders and materials"]]],
   ["Studio", [["notes","Ideas and lessons learned"],["settings","Sync, sharing, backups and costs"]]]];
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]||""}</svg>`;
@@ -807,7 +823,7 @@ function go(v){ view = v; try{ history.replaceState(null,"","#"+v); }catch(e){} 
 function render(){
   recompute();
   renderNav();
-  const fn = {menu:vMenu, purchases:vPurchases, plan:vPlan, printer:vPrinter, home:vHome, stock:vStock, reports:vReports, expenses:vExpenses, products:vProducts, prints:vPrints, spools:vSpools, orders:vOrders, notes:vNotes, settings:vSettings}[view] || vHome;
+  const fn = {customers:vCustomers, event:vEvent, menu:vMenu, purchases:vPurchases, plan:vPlan, printer:vPrinter, home:vHome, stock:vStock, reports:vReports, expenses:vExpenses, products:vProducts, prints:vPrints, spools:vSpools, orders:vOrders, notes:vNotes, settings:vSettings}[view] || vHome;
   $("#main").innerHTML = fn();
   $("#main").querySelectorAll(".tablewrap table").forEach(t => { const hs = [...t.querySelectorAll("thead th")].map(th => th.textContent.trim()); t.querySelectorAll("tbody tr").forEach(tr => [...tr.children].forEach((td,i) => td.setAttribute("data-label", hs[i]||""))); });
   $("#main").querySelectorAll("table[data-compact] tbody tr").forEach(tr => { tr.classList.add("cx"); const td = tr.firstElementChild; if (!td) return;
@@ -842,10 +858,11 @@ function vHome(){
   { const sch = schedule(); if (sch.length){ const tot = sch.reduce((a,x)=>a+x.m,0); alerts.push([sch.some(x=>x.lateBy)?"bad":"warn", `Production queue: ${hrs(tot)} of printing, done around ${dstr(dateAfter(tot))}${sch.some(x=>x.lateBy)?` · ${sch.filter(x=>x.lateBy).length} job(s) will miss their due date`:""}`]); } }
   S.pos.filter(po => poOpen(po) && po.status !== "draft" && po.expected && po.expected < today()).forEach(po => alerts.push(["warn", `Purchase ${poNo(po)} from ${po.supplier||"supplier"} was expected ${fmtDate(po.expected)}`]));
   S.supplies.forEach(su => { const rp = reorderPoint(su), inc1 = n(incoming().sups[su.id]); if (n(su.stock) + inc1 <= rp.rop) alerts.push([n(su.stock) <= 0 ? "bad" : "warn", `${su.name}: ${g(su.stock)} ${su.unit||"pcs"} left (reorder at ${g(rp.rop)})`]); });
+  if (syncOn() && !SY.readonly && S.products.length && (!lb || (Date.now()-new Date(lb))/864e5 > 30)) alerts.push(["warn", lb ? `Monthly backup: your last downloaded copy is from ${fmtDate(lb.slice(0,10))}. Settings → Backup → Export backup.` : "Keep a backup file too: Settings → Backup → Export backup, then save it to Files or iCloud. Do it once a month."]);
   if (dataSizeKB() > 800) alerts.push(["warn", `Your data is ${dataSizeKB()} KB. Sync still works, but ask Claude to add yearly archiving soon.`]);
   if (syncOn() && !SY.readonly && SY.connectedAt && (Date.now() - new Date(SY.connectedAt)) / 864e5 > 330) alerts.push(["warn", "Your GitHub token is almost a year old. Make a new one and use Settings → Cloud sync → Replace token."]);
   S.orders.filter(o=>o.status==="delivered" && !o.paid).forEach(o => alerts.push(["warn", `${o.customer||"A customer"} hasn't paid ${money(orderDue(o))} ${cur()} (delivered)`]));
-  S.products.forEach(p => { const can = canMake(p); if (can !== Infinity && can < 1) alerts.push(["bad", `Not enough filament to print ${p.name}`]); });
+  S.products.filter(p => isSelling(p)).forEach(p => { if (hasVar(p)) p.variants.forEach(v => { const can = canMake(p, v.id); if (can !== Infinity && can < 1) alerts.push(["bad", `Not enough filament to print ${p.name} in ${v.name}`]); }); else { const can = canMake(p); if (can !== Infinity && can < 1) alerts.push(["bad", `Not enough filament to print ${p.name}`]); } });
 
   const top = [...S.products].map(p => ({p, c:unitCost(p)})).sort((a,b)=> (n(b.p.price)-b.c) - (n(a.p.price)-a.c));
   return head("Overview", `${S.products.length} products · ${S.spools.length} spools · ${S.prints.length} prints logged`, `<button class="btn primary" data-act="newPrint">Log a print</button><button class="btn" data-act="newOrder">New order</button>`) + `
@@ -864,14 +881,16 @@ function vHome(){
         </tbody></table></div></section>
     </div>
     <div class="list" style="gap:20px">
+      ${weekSummary()}
       <section class="panel"><h2>Filament</h2>${S.spools.slice().sort((a,b)=>n(a.remaining)/n(a.initial)-n(b.remaining)/n(b.initial)).slice(0,6).map(s=>{ const pct=Math.min(100,n(s.remaining)/(n(s.initial)||1)*100), st=spoolState(s); return `<div style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><span class="row" style="gap:8px"><span class="sw" style="background:${hex(s.color)}"></span>${esc(s.name.trim())}</span><span class="num meta">${g(s.remaining)} g</span></div><div class="bar" style="margin-top:6px"><i style="width:${pct}%;background:var(--${st==="good"?"accent":st})"></i></div></div>`; }).join("")}<button class="btn sm ghost" data-go="spools">All filament →</button></section>
       <section class="panel"><h2>Recent prints</h2>${S.prints.length ? `<div class="list" style="gap:0">${S.prints.slice(0,5).map(pr=>`<div class="item"><div><div class="name">${esc(product(pr.product)?.name||pr.name)} <span class="meta">×${n(pr.qty)}</span></div><div class="meta">${fmtDate(pr.date)} · ${hrs(pr.minutes)} · ${g(pr.grams)} g</div></div>${resultPill(pr)}</div>`).join("")}</div>` : `<p class="meta">No prints yet.</p>`}</section>
     </div>
   </div>`;
 }
 
-function canMake(p){
-  const mats = unitGrams(p), sups = (p.supplies||[]).filter(x => n(x.qty) > 0);
+function canMake(p, vid){
+  if (vid === undefined && hasVar(p)) return Math.max(...p.variants.map(v => canMake(p, v.id)));
+  const mats = unitGramsV(p, vid), sups = (p.supplies||[]).filter(x => n(x.qty) > 0);
   if (!mats.length && !sups.length) return Infinity;
   return Math.min(...mats.map(m => { const s = spool(m.spoolId); return s ? Math.floor(n(s.remaining)/n(m.grams)) : 0; }), ...sups.map(x => { const su = supply(x.supplyId); return su ? Math.floor(Math.max(0, n(su.stock))/n(x.qty)) : 0; }));
 }
@@ -883,7 +902,7 @@ function vProducts(){
   const base = S.products.filter(p => inTab(p, pc) && (!q || [p.name, p.type, p.pcat, classOf(p), ...(p.tags||[]), audLabel(p.audience)].join(" ").toLowerCase().includes(q)));
   const list = sortProducts(base.filter(tagFilter));
   const cnt = k => S.products.filter(p => inTab(p, k)).length;
-  return head("Products", "Cost is filament + printer time + extras. Only products you're producing go in the restock plan.", `<div class="tabs">${[["all","All "+S.products.length],["sell","Producing "+cnt("sell")],["dev","Developing "+cnt("dev")],["retired","Retired "+cnt("retired")]].map(([k,l])=>`<button data-pc="${k}" aria-pressed="${pc===k}">${l}</button>`).join("")}</div><input id="pq" type="search" placeholder="Search" value="${esc(filter.p||"")}" style="width:180px">${sortSelect()}<button class="btn primary" data-act="newProduct">Add product</button>`) + tagBar(base) +
+  return head("Products", "Cost is filament + printer time + extras. Only products you're producing go in the restock plan.", `<div class="tabs">${[["all","All "+S.products.length],["sell","Producing "+cnt("sell")],["dev","Developing "+cnt("dev")],["retired","Retired "+cnt("retired")]].map(([k,l])=>`<button data-pc="${k}" aria-pressed="${pc===k}">${l}</button>`).join("")}</div><input id="pq" type="search" placeholder="Search" value="${esc(filter.p||"")}" style="width:180px">${sortSelect()}<button class="btn" data-act="exportStore">For my store</button><button class="btn primary" data-act="newProduct">Add product</button>`) + tagBar(base) +
   (list.length ? `<div class="tablewrap"><table data-compact><thead><tr><th>Product</th><th>Filament</th><th class="r">Print</th><th class="r">Unit cost</th><th class="r">Price</th><th class="r">Margin</th><th class="r">Stock</th><th></th></tr></thead><tbody>${list.map(p=>{
     const c = unitCost(p), m = n(p.price)?(n(p.price)-c)/n(p.price)*100:0, st = stockState(p);
     return `<tr><td>${pname(p)}${tagChips(p)}${hasVar(p) ? `<div class="vchips">${p.variants.map(v => `<span class="vchip ${vQty(p, v.id) <= 0 ? "out" : ""}" title="${esc(v.name)}">${vSw(p, v.id)}<b class="num">${vQty(p, v.id)}</b></span>`).join("")}</div>` : ""}</td>
@@ -945,7 +964,7 @@ function vStock(){
   return head("Inventory", `${units} units on hand · ${money(value)} ${cur()} at sale price`, `${sortSelect()}<button class="btn" data-act="newPrint">Log a print</button>`) + (S.products.length ? tagBar(S.products) : "") +
   (S.products.length ? `<div class="tablewrap"><table data-compact><thead><tr><th>Product</th><th>On hand</th><th class="r">Reserved</th><th class="r">Available</th><th class="r">Min</th><th class="r">Value</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
   <p class="meta" style="margin:8px 2px 24px">Type a count or use − / + to correct stock. Reserved = units in open orders. Every change is logged below.</p>` : `<div class="empty">No products yet.</div>`) +
-  `<div class="grid2"><section class="panel"><h2>Restock plan</h2>${plan.length ? `<div class="tablewrap" style="border:0"><table><thead><tr><th>Print</th><th class="r">Units</th><th class="r">Time</th><th></th></tr></thead><tbody>${plan.map(x=>`<tr><td><div class="name">${esc(x.p.name)}</div><div class="meta">${esc(x.p.type)}</div></td><td class="r num">${x.need}</td><td class="r num">${hrs(x.minutes)}</td><td class="r"><button class="btn sm" data-print="${x.p.id}" data-q="${x.need}">Log print</button></td></tr>`).join("")}</tbody></table></div>
+  `<div class="grid2"><section class="panel"><h2>Restock plan</h2>${plan.length ? `<div class="tablewrap" style="border:0"><table><thead><tr><th>Print</th><th class="r">Units</th><th class="r">Time</th><th></th></tr></thead><tbody>${plan.map(x=>`<tr><td><div class="name">${esc(x.p.name)}${x.v?` <span class="row" style="display:inline-flex;gap:5px">${vSw(x.p, x.v)}${esc(vName(x.p, x.v))}</span>`:""}</div><div class="meta">${esc(x.p.type)}</div></td><td class="r num">${x.need}</td><td class="r num">${hrs(x.minutes)}</td><td class="r"><button class="btn sm" data-print="${x.p.id}" data-q="${x.need}" ${x.v?`data-v="${x.v}"`:""}>Log print</button></td></tr>`).join("")}</tbody></table></div>
     <div class="list" style="gap:6px;margin-top:12px"><div class="eyebrow">Filament needed</div>${Object.entries(need).map(([id,gr])=>{ const sp=spool(id), short = !sp || n(sp.remaining) < gr; return `<div class="row" style="justify-content:space-between"><span class="row" style="gap:8px"><span class="sw" style="background:${hex(sp?.color)}"></span>${esc(sp?.name.trim()||"Deleted spool")}</span><span class="num ${short?"":"meta"}" style="${short?"color:var(--bad);font-weight:600":""}">${g(gr)} g / ${g(sp?.remaining)} g${short?" · buy more":""}</span></div>`; }).join("")}</div>` : `<p class="meta">Every product is at or above its minimum.</p>`}</section>
   <section class="panel"><h2>Stock history</h2>${stockTimeline().length ? `<div class="list" style="gap:0">${stockTimeline().slice(0,30).map(m=>`<div class="item"><div style="min-width:0"><div class="name">${esc(product(m.product)?.name||"Deleted product")}${m.v?` · ${esc(m.v)}`:""} <span class="meta">${esc(m.reason)}${m.note?" · "+esc(m.note):""}</span></div><div class="meta">${fmtDate(String(m.at).slice(0,10))}</div></div><span class="num" style="font-weight:600;color:var(--${m.delta>0?"good":"bad"})">${m.delta>0?"+":""}${m.delta}</span></div>`).join("")}</div>` : `<p class="meta">Changes to stock will show here.</p>`}</section></div>`;
 }
@@ -1300,17 +1319,17 @@ const jobLeft = j => Math.max(0, n(j.qty) - n(j.done));
 function jobMin(j){ const t = jobTarget(j); return t ? jobMinutes(t, jobLeft(j), j.purpose === "dev") : 0; }
 function openJobs(){ return S.plan.filter(j => j.status !== "done" && jobLeft(j) > 0 && jobTarget(j)).sort((a,b) => n(a.sort) - n(b.sort)); }
 function schedule(){ let acc = 0; return openJobs().map(j => { const m = jobMin(j), start = dateAfter(acc + 1); acc += m; return {j, m, start, end:dateAfter(acc), lateBy: j.due && acc ? (dateAfter(acc) > new Date(j.due+"T23:59:59")) : false}; }); }
-function plannedQty(pid, purpose){ return openJobs().filter(j => j.target === pid && (j.purpose||"prod") === purpose).reduce((a,j)=>a+jobLeft(j),0); }
+function plannedQty(pid, purpose, v){ return openJobs().filter(j => j.target === pid && (j.purpose||"prod") === purpose && (v === undefined || (j.v||"") === (v||""))).reduce((a,j)=>a+jobLeft(j),0); }
 function planSuggestions(){
   recompute(); const out = [];
   S.products.forEach(p => { const short = reserved(p.id) - n(p.stock) - plannedQty(p.id, "prod"); if (short > 0) out.push({target:p.id, qty:short, purpose:"prod", why:`Open orders need ${short} more`}); });
-  restockPlan().forEach(x => { const left = x.need - plannedQty(x.p.id, "prod") - Math.max(0, reserved(x.p.id) - n(x.p.stock)); if (left > 0) out.push({target:x.p.id, qty:left, purpose:"prod", why:`Below minimum stock (${n(x.p.min)})`}); });
+  restockPlan().forEach(x => { const left = x.v ? x.need - plannedQty(x.p.id, "prod", x.v) : x.need - plannedQty(x.p.id, "prod") - Math.max(0, reserved(x.p.id) - n(x.p.stock)); if (left > 0) out.push({target:x.p.id, v:x.v, qty:left, purpose:"prod", why: x.v ? `${vName(x.p, x.v)} below its minimum (${n(variantOf(x.p, x.v)?.min)})` : `Below minimum stock (${n(x.p.min)})`}); });
   S.orders.filter(o => isSpecial(o) && !["delivered","cancelled"].includes(o.status) && !specialPrints(o).length && !S.plan.some(j => j.target === "order:"+o.id && j.status !== "done"))
     .forEach(o => out.push({target:"order:"+o.id, qty:1, purpose:"prod", why:`Special order${o.due?" due "+fmtDate(o.due):""}`, due:o.due}));
   return out;
 }
 function addJob(j){ const maxSort = S.plan.reduce((a,x)=>Math.max(a, n(x.sort)), 0); S.plan.push(Object.assign({id:uid(), qty:1, done:0, purpose:"prod", note:"", due:"", status:"open", created:today(), sort:maxSort+1}, j)); }
-function filamentNeeds(lines){ const need = {}; lines.forEach(({t, qty}) => { if (!t) return; const ug = t.special ? (t.materials||[]).map(m => ({spoolId:m.spoolId, grams:n(m.grams)})) : unitGrams(t); ug.forEach(g0 => need[g0.spoolId] = (need[g0.spoolId]||0) + g0.grams*qty); }); return need; }
+function filamentNeeds(lines){ const need = {}; lines.forEach(({t, qty, v}) => { if (!t) return; const ug = t.special ? (t.materials||[]).map(m => ({spoolId:m.spoolId, grams:n(m.grams)})) : unitGramsV(t, v); ug.forEach(g0 => need[g0.spoolId] = (need[g0.spoolId]||0) + g0.grams*qty); }); return need; }
 function needsHTML(need){
   const rows = Object.entries(need).filter(([,gr]) => gr > 0).map(([id, gr]) => { const sp = spool(id), short = !sp || n(sp.remaining) < gr;
     return `<div class="vrow"><span class="row" style="gap:8px;min-width:0"><span class="sw" style="background:${hex(sp?.color)}"></span>${esc(sp?.name.trim()||"Deleted spool")}</span><span class="num" style="${short?"color:var(--bad);font-weight:600":""}">${g(gr)} g / ${g(sp?.remaining)} g${short?" · buy "+g(gr-n(sp?.remaining))+" g":""}</span></div>`; });
@@ -1331,16 +1350,16 @@ function vPlan(){
   </div>`;
   if (tab === "calc") return head0 + strip + vPlanCalc();
   if (tab === "capacity") return head0 + strip + vPlanCapacity();
-  const sug = planSuggestions(), need = filamentNeeds(openJobs().map(j => ({t:jobTarget(j), qty:jobLeft(j)})));
+  const sug = planSuggestions(), need = filamentNeeds(openJobs().map(j => ({t:jobTarget(j), qty:jobLeft(j), v:j.v})));
   return head0 + strip + `<div class="grid2">
     <section class="panel"><h2>Production queue</h2>${sch.length ? `<div class="list" style="gap:0">${sch.map(({j, m, start, end, lateBy}, i) => { const t = jobTarget(j);
-      return `<div class="item" style="align-items:flex-start"><div style="min-width:0;flex:1"><div class="name">${i+1}. ${targetName(t)} × ${jobLeft(j)}${n(j.done)?` <span class="meta">(${n(j.done)} of ${n(j.qty)} done)</span>`:""} ${j.purpose==="dev"?`<span class="pill accent">Development</span>`:""}${lateBy?` <span class="pill bad">Late</span>`:""}</div>
+      return `<div class="item" style="align-items:flex-start"><div style="min-width:0;flex:1"><div class="name">${i+1}. ${targetName(t)}${j.v && t && !t.special ? ` ${vSw(t, j.v)}${esc(vName(t, j.v))}` : ""} × ${jobLeft(j)}${n(j.done)?` <span class="meta">(${n(j.done)} of ${n(j.qty)} done)</span>`:""} ${j.purpose==="dev"?`<span class="pill accent">Development</span>`:""}${lateBy?` <span class="pill bad">Late</span>`:""}</div>
         <div class="meta">${targetSub(t)}${j.note?" · "+esc(j.note):""}</div><div class="meta">${hrs(m)} · ${dstr(start)} → ${dstr(end)}${j.due?" · due "+fmtDate(j.due):""}</div></div>
         <div class="row" style="flex-wrap:nowrap;gap:4px;margin-left:8px"><button class="btn sm ghost" data-jup="${j.id}" ${i===0?"disabled":""} aria-label="Move up">↑</button><button class="btn sm ghost" data-jdown="${j.id}" ${i===sch.length-1?"disabled":""} aria-label="Move down">↓</button><button class="btn sm" data-jprint="${j.id}">Print</button><button class="btn sm ghost" data-jedit="${j.id}">Edit</button></div></div>`; }).join("")}</div>` : `<div class="empty">Nothing planned. Add a job, or use the suggestions.</div>`}
       ${S.plan.some(j => j.status === "done") ? `<button class="btn sm ghost" data-act="clearDone" style="margin-top:8px">Clear ${S.plan.filter(j=>j.status==="done").length} finished job(s)</button>` : ""}</section>
     <div class="list" style="gap:20px">
-      <section class="panel"><div class="row" style="justify-content:space-between"><h2>Suggested</h2>${sug.length>1?`<button class="btn sm" data-act="addAllSug">Add all</button>`:""}</div>${sug.length ? `<div class="list" style="gap:0">${sug.map((x,i) => { const t = printTarget(x.target); return `<div class="item"><div style="min-width:0"><div class="name">${targetName(t)} × ${x.qty}</div><div class="meta">${esc(x.why)} · ${hrs(jobMinutes(t, x.qty, false))}</div></div><button class="btn sm" data-sug="${i}">Add</button></div>`; }).join("")}</div>` : `<p class="meta">Nothing needed right now. Orders and stock are covered by your queue.</p>`}</section>
-      <section class="panel"><h2>Materials for the queue</h2>${needsHTML(need)}${supplyNeedsHTML(supplyNeeds(openJobs().map(j => ({t:jobTarget(j), qty:jobLeft(j)}))))}${reorderSuggestions().length?`<button class="btn sm" data-go="purchases" style="margin-top:8px">Reorder suggestions →</button>`:""}</section>
+      <section class="panel"><div class="row" style="justify-content:space-between"><h2>Suggested</h2>${sug.length>1?`<button class="btn sm" data-act="addAllSug">Add all</button>`:""}</div>${sug.length ? `<div class="list" style="gap:0">${sug.map((x,i) => { const t = printTarget(x.target); return `<div class="item"><div style="min-width:0"><div class="name">${targetName(t)}${x.v && t && !t.special ? ` ${vSw(t, x.v)}${esc(vName(t, x.v))}` : ""} × ${x.qty}</div><div class="meta">${esc(x.why)} · ${hrs(jobMinutes(t, x.qty, false))}</div></div><button class="btn sm" data-sug="${i}">Add</button></div>`; }).join("")}</div>` : `<p class="meta">Nothing needed right now. Orders and stock are covered by your queue.</p>`}</section>
+      <section class="panel"><h2>Materials for the queue</h2>${needsHTML(need)}${supplyNeedsHTML(supplyNeeds(openJobs().map(j => ({t:jobTarget(j), qty:jobLeft(j), v:j.v}))))}${reorderSuggestions().length?`<button class="btn sm" data-go="purchases" style="margin-top:8px">Reorder suggestions →</button>`:""}</section>
     </div></div>`;
 }
 function calcLines(){ return (filter.calc && filter.calc.length) ? filter.calc : (filter.calc = [{target:S.products.find(p=>isSelling(p))?.id || S.products[0]?.id || "", qty:10}]); }
@@ -1386,6 +1405,7 @@ function jobForm(j, preset){
   const isNew = !j; j = j ? {...j} : Object.assign({id:uid(), target:S.products.find(p=>isSelling(p))?.id || S.products[0]?.id || "", qty:1, done:0, purpose:"prod", note:"", due:"", status:"open", created:today()}, preset||{});
   modal(isNew ? "Add job" : "Edit job", `<div class="form">
     <label class="f full">What to print<select id="jb_t">${targetOptions(j.target)}</select></label>
+    <label class="f full" id="jb_vbox" hidden>Colour<select id="jb_v"></select></label>
     <label class="f">Quantity<input id="jb_q" type="number" min="1" value="${n(j.qty)}"></label>
     <label class="f">Due date<input id="jb_d" type="date" value="${esc(j.due||"")}"></label>
     <div class="f full"><span>Purpose</span><div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr))"><label class="ok"><input type="radio" name="jb_p" value="prod" ${j.purpose!=="dev"?"checked":""}>Production<small>to stock or orders</small></label><label><input type="radio" name="jb_p" value="dev" ${j.purpose==="dev"?"checked":""}>Development<small>test prints</small></label></div></div>
@@ -1394,9 +1414,11 @@ function jobForm(j, preset){
     <p class="meta full" id="jb_info"></p>
   </div><div class="foot">${isNew?"":`<button class="btn danger" id="jb_del" style="margin-right:auto">Delete</button>`}<button class="btn" data-x>Cancel</button><button class="btn primary" id="jb_save">Save</button></div>`, m => {
     const info = () => { const t = printTarget($("#jb_t").value), q = n($("#jb_q").value), dev = (m.querySelector('input[name="jb_p"]:checked')||{}).value === "dev"; $("#jb_info").textContent = t ? `${hrs(jobMinutes(t, q, dev))} of printer time` : ""; };
+    let vFor = null; const vbox = () => { const t = printTarget($("#jb_t").value), hv = t && !t.special && hasVar(t); $("#jb_vbox").hidden = !hv; if (hv && vFor !== t.id){ vFor = t.id; $("#jb_v").innerHTML = vOptions(t, j.v || t.variants[0].id, true); } };
+    $("#jb_t").addEventListener("change", vbox); vbox();
     m.addEventListener("input", info); m.addEventListener("change", info); info();
     m.querySelector("[data-x]").onclick = close;
-    $("#jb_save").onclick = () => { Object.assign(j, {target:$("#jb_t").value, qty:Math.max(1, Math.round(n($("#jb_q").value))), due:$("#jb_d").value, note:$("#jb_n").value.trim(), purpose:(m.querySelector('input[name="jb_p"]:checked')||{}).value||"prod"});
+    $("#jb_save").onclick = () => { Object.assign(j, {target:$("#jb_t").value, v:$("#jb_vbox").hidden ? "" : $("#jb_v").value, qty:Math.max(1, Math.round(n($("#jb_q").value))), due:$("#jb_d").value, note:$("#jb_n").value.trim(), purpose:(m.querySelector('input[name="jb_p"]:checked')||{}).value||"prod"});
       const dn = $("#jb_done"); if (dn) j.done = Math.max(0, Math.round(n(dn.value))); j.status = jobLeft(j) > 0 ? "open" : "done";
       if (isNew) addJob(j); else S.plan[S.plan.findIndex(x => x.id === j.id)] = j; persist("plan"); close(); render(); toast(isNew ? "Added to the queue" : "Job saved"); };
     if (!isNew) $("#jb_del").onclick = () => { close(); trash("plan", S.plan.find(x => x.id === j.id)); render(); };
@@ -1457,7 +1479,7 @@ function usage30(){ const since = new Date(Date.now() - 30*864e5).toISOString().
 function reorderPoint(s){ const u = usage30().sup[s.id]||0, lead = n(s.lead) || 7; return {daily:u/30, lead, rop: Math.ceil(u/30*lead + n(s.min))}; }
 function typeReorderPoint(t){ const u = usage30().fil, used = t.ids.reduce((a,id)=>a+n(u[id]),0), lead = n(S.settings.filLead) || 7; return {daily:used/30, lead, rop: used/30*lead + t.min}; }
 function reorderSuggestions(){
-  recompute(); const inc = incoming(), out = [], jobs = openJobs().map(j => ({t:jobTarget(j), qty:jobLeft(j)}));
+  recompute(); const inc = incoming(), out = [], jobs = openJobs().map(j => ({t:jobTarget(j), qty:jobLeft(j), v:j.v}));
   const fNeed = filamentNeeds(jobs), sNeed = supplyNeeds(jobs);
   spoolTypes().forEach(t => { const need = t.ids.reduce((a,id)=>a+n(fNeed[id]),0), inc0 = n(inc.spools[t.key]), rp = typeReorderPoint(t);
     const gap = need + rp.rop - t.remaining - inc0; if (gap <= 0) return;
@@ -1672,6 +1694,277 @@ function manageTagsForm(){
     wire(); });
 }
 
+/* ---------- Quotes: price a custom order before it becomes a special order ---------- */
+const DIFF = [["normal","Simple",1,"plain shapes, few changes"],["medium","Detailed",1.15,"text, fine detail, a revision"],["complex","Complex",1.3,"heavy design work, many parts"]];
+const qset = () => ({designRate: S.settings.designRate ?? 30, depositPct: S.settings.depositPct ?? 50, validDays: n(S.settings.quoteValid) || 7, roundTo: n(S.settings.roundTo) || 5, rushPct: S.settings.rushPct ?? 25});
+const quoteNo = q => "Q-" + String(q.created || today()).replace(/-/g,"").slice(2) + "-" + String(q.id).replace(/[^a-z0-9]/gi,"").slice(0,4).toUpperCase();
+const QSTATUS = [["draft","Draft","neutral"],["sent","Sent","warn"],["accepted","Accepted","good"],["declined","Declined","bad"]];
+const addDays = (d, k) => { const x = new Date((d||today()) + "T12:00:00"); x.setDate(x.getDate() + k); return x.toISOString().slice(0,10); };
+const quoteValidTo = q => addDays(q.sentAt || q.created, n(q.validDays) || qset().validDays);
+function quoteCalc(q){
+  const fil = materialCost(q.est||[]), time = n(q.estMin)/60*runRate(), fr = S.settings.failAllow === false ? 0 : failRate(), fail = (fil+time)*(fr/(1-fr));
+  const design = n(q.designH) * n(q.designRate ?? qset().designRate), mats = (q.sups||[]).reduce((a,x)=>a+n(x.qty)*n(supply(x.supplyId)?.unitCost),0);
+  const pack = n(S.settings.packaging), ship = n(q.shipCost), cost = fil+time+fail+design+mats+pack+ship;
+  const m = n(S.settings.targetMargin)/100, f = n(S.settings.feePct)/100, d = Math.max(0.05, 1-m-f), dif = DIFF.find(x => x[0] === q.difficulty) || DIFF[0];
+  const mult = dif[2] * (q.rush ? 1 + n(qset().rushPct)/100 : 1), r = qset().roundTo, suggested = cost > 0 ? Math.ceil(cost/d*mult/r)*r : 0;
+  const price = q.manual ? n(q.price) : suggested, total = price + n(q.shipCharge), fees = total*f, profit = total - cost - fees;
+  return {fil, time, fail, fr, design, mats, pack, ship, cost, mult, suggested, price, total, fees, profit, margin: total ? profit/total : 0, deposit: Math.round(total*n(q.depositPct ?? qset().depositPct)/100), perUnit: n(q.units) > 1 ? total/n(q.units) : 0};
+}
+function quoteForm(q0){
+  const isNew = !q0, qs = qset(), q = q0 ? JSON.parse(JSON.stringify(q0)) : {id:uid(), created:today(), status:"draft", customer:"", contact:"", desc:"", units:1, est:[], estMin:0, designH:0, designRate:qs.designRate, sups:[], difficulty:"normal", rush:false, due:"", shipCost:0, shipCharge:0, price:0, manual:false, depositPct:qs.depositPct, validDays:qs.validDays, notes:""};
+  const estRow = (e,i) => `<div class="mat" data-qe="${i}"><select data-qsp aria-label="Spool">${spoolOptions(e.spoolId)}</select><input data-qg type="number" step="0.01" min="0" value="${n(e.grams)}" aria-label="Grams"><button class="btn sm ghost" data-qedel type="button" aria-label="Remove">✕</button></div>`;
+  const supRow2 = (x,i) => `<div class="mat" data-qs="${i}"><select data-qss aria-label="Material">${S.supplies.map(su => `<option value="${su.id}" ${su.id===x.supplyId?"selected":""}>${esc(su.name)} · ${money(su.unitCost)} / ${esc(su.unit||"pcs")}</option>`).join("")}</select><input data-qsq type="number" step="0.01" min="0" value="${n(x.qty)}" aria-label="Quantity"><button class="btn sm ghost" data-qsdel type="button" aria-label="Remove">✕</button></div>`;
+  const known = customers();
+  modal(isNew ? "Price a custom order" : "Quote " + quoteNo(q), `<div class="form">
+    <label class="f">Customer<input id="qt_c" list="qt_cl" value="${esc(q.customer)}" autocomplete="off"><datalist id="qt_cl">${known.map(c => `<option value="${esc(c.name)}">`).join("")}</datalist></label>
+    <label class="f">Phone / handle<input id="qt_ct" value="${esc(q.contact)}" inputmode="tel" placeholder="05X XXX XXXX"></label>
+    <label class="f full">What the customer wants<textarea id="qt_d" placeholder="e.g. Name 'Sara' in Arabic calligraphy, 12 cm, gold and black">${esc(q.desc)}</textarea></label>
+    <label class="f">Pieces<input id="qt_u" type="number" min="1" value="${n(q.units)||1}"></label>
+    <label class="f">Needed by<input id="qt_due" type="date" value="${esc(q.due)}"></label>
+    <div class="full"><div class="eyebrow" style="margin:4px 0 6px">Printing (whole order)</div>${bambuDrop("qt_bb", "Fill from a Bambu Studio sliced file")}
+      <div id="qt_est" class="list" style="gap:6px;margin-top:8px">${(q.est.length ? q.est : [{spoolId:S.spools[0]?.id, grams:0}]).map(estRow).join("")}</div><button class="btn sm" id="qt_addE" type="button" style="margin-top:6px">Add colour</button></div>
+    ${durField("qt_min", q.estMin, "Print time")}
+    <label class="f">Design &amp; prep time (hours)<input id="qt_dh" type="number" step="0.25" min="0" value="${n(q.designH)}"></label>
+    <label class="f">Your design rate per hour<input id="qt_dr" type="number" step="1" min="0" value="${n(q.designRate)}"></label>
+    ${S.supplies.length ? `<div class="full"><div class="eyebrow" style="margin:4px 0 6px">Other materials (whole order)</div><div id="qt_sup" class="list" style="gap:6px">${(q.sups||[]).map(supRow2).join("")}</div><button class="btn sm" id="qt_addS" type="button" style="margin-top:6px">Add material</button></div>` : ""}
+    <div class="f full"><span>How hard is it?</span><div class="seg" role="radiogroup" aria-label="Difficulty" style="grid-template-columns:repeat(3,minmax(0,1fr))">${DIFF.map(([k,l,mu,d]) => `<label><input type="radio" name="qt_dif" value="${k}" ${q.difficulty===k?"checked":""}>${l}${mu>1?` +${Math.round((mu-1)*100)}%`:""}<small>${d}</small></label>`).join("")}</div></div>
+    <label class="f check full"><input id="qt_rush" type="checkbox" ${q.rush?"checked":""}> Rush job (+${n(qs.rushPct)}%)</label>
+    <label class="f">Deposit to start (%)<input id="qt_dp" type="number" min="0" max="100" step="5" value="${n(q.depositPct)}"></label>
+    <label class="f">Shipping you pay<input id="qt_shp" type="number" step="0.01" min="0" value="${n(q.shipCost)}"></label>
+    <label class="f">Shipping charged to customer<input id="qt_shc" type="number" step="0.01" min="0" value="${n(q.shipCharge)}"></label>
+    <label class="f">Your price (${cur()})<input id="qt_p" type="number" step="1" min="0" value="${q.manual ? n(q.price) : ""}" placeholder="suggested"><span style="font-weight:400" class="meta" id="qt_ph"></span></label>
+    <label class="f">Valid for (days)<input id="qt_v" type="number" min="1" value="${n(q.validDays)||qs.validDays}"></label>
+    <label class="f full">Notes for the customer<input id="qt_n" value="${esc(q.notes)}" placeholder="e.g. price includes one design revision"></label>
+    <div class="full qcalc" id="qt_calc"></div>
+  </div><div class="foot" style="flex-wrap:wrap">${isNew?"":`<button class="btn danger" id="qt_del" style="margin-right:auto">Delete</button>`}<button class="btn" data-x>Cancel</button><button class="btn" id="qt_img">Quote image</button>${q.status!=="accepted"?`<button class="btn" id="qt_acc">Accept → order</button>`:""}<button class="btn primary" id="qt_save">Save</button></div>`, m => {
+    const read = () => { Object.assign(q, {customer:$("#qt_c").value.trim(), contact:$("#qt_ct").value.trim(), desc:$("#qt_d").value.trim(), units:Math.max(1, Math.round(n($("#qt_u").value))), due:$("#qt_due").value,
+      est:[...m.querySelectorAll("[data-qe]")].map(r => ({spoolId:r.querySelector("[data-qsp]").value, grams:n(r.querySelector("[data-qg]").value)})).filter(e => e.grams > 0),
+      estMin:n($("#qt_min").value), designH:n($("#qt_dh").value), designRate:n($("#qt_dr").value),
+      sups:[...m.querySelectorAll("[data-qs]")].map(r => ({supplyId:r.querySelector("[data-qss]").value, qty:n(r.querySelector("[data-qsq]").value)})).filter(x => x.qty > 0),
+      difficulty:(m.querySelector('input[name="qt_dif"]:checked')||{}).value||"normal", rush:$("#qt_rush").checked, depositPct:n($("#qt_dp").value), shipCost:n($("#qt_shp").value), shipCharge:n($("#qt_shc").value),
+      manual:$("#qt_p").value.trim() !== "", price:n($("#qt_p").value), validDays:Math.max(1, Math.round(n($("#qt_v").value)||qs.validDays)), notes:$("#qt_n").value.trim()}); };
+    const calc = () => { read(); const c = quoteCalc(q), line = (l, v, sub) => `<div class="qline"><span>${l}${sub?` <span class="meta">${sub}</span>`:""}</span><span class="num">${money(v)}</span></div>`;
+      $("#qt_ph").textContent = c.suggested ? `Suggested ${money(c.suggested)}${c.mult > 1 ? ` (×${c.mult.toFixed(2)})` : ""}` : "";
+      $("#qt_calc").innerHTML = `<div class="qcost">${line("Filament", c.fil, g((q.est||[]).reduce((a,e)=>a+n(e.grams),0))+" g")}${line("Printer time", c.time, hrs(q.estMin))}${c.fail?line("Failure allowance", c.fail, Math.round(c.fr*100)+"%"):""}${c.design?line("Design & prep", c.design, g(q.designH)+" h"):""}${c.mats?line("Materials", c.mats):""}${c.pack?line("Packaging", c.pack):""}${c.ship?line("Shipping you pay", c.ship):""}
+        <div class="qline tot"><span>Your cost</span><span class="num">${money(c.cost)}</span></div></div>
+        <div class="calc" style="margin-top:10px"><div>Customer pays<b>${money(c.total)}</b>${c.perUnit?`<span class="meta">${money(c.perUnit)} a piece</span>`:""}</div><div>Fees<b>${money(c.fees)}</b></div><div>Profit<b style="color:var(--${c.profit>=0?"good":"bad"})">${money(c.profit)}</b><span class="meta">${Math.round(c.margin*100)}% margin</span></div><div>Deposit<b>${money(c.deposit)}</b></div></div>
+        ${q.manual && c.suggested && n(q.price) < c.suggested ? `<div class="alert warn" style="margin-top:10px">Below the suggested ${money(c.suggested)} for your ${n(S.settings.targetMargin)}% target margin.</div>` : ""}
+        ${c.profit < 0 ? `<div class="alert bad" style="margin-top:10px">This price loses money.</div>` : ""}`; };
+    const wire = () => { m.querySelectorAll("[data-qedel]").forEach(b => b.onclick = () => { b.closest("[data-qe]").remove(); calc(); }); m.querySelectorAll("[data-qsdel]").forEach(b => b.onclick = () => { b.closest("[data-qs]").remove(); calc(); }); };
+    m.addEventListener("input", calc); m.addEventListener("change", calc); wire(); calc();
+    $("#qt_c").addEventListener("change", () => { const k = known.find(c => c.name === $("#qt_c").value.trim()); if (k && !$("#qt_ct").value.trim()) $("#qt_ct").value = k.contact; });
+    $("#qt_addE").onclick = () => { $("#qt_est").insertAdjacentHTML("beforeend", estRow({spoolId:S.spools[0]?.id, grams:0}, Date.now())); wire(); };
+    const as = $("#qt_addS"); if (as) as.onclick = () => { $("#qt_sup").insertAdjacentHTML("beforeend", supRow2({supplyId:S.supplies[0].id, qty:1}, Date.now())); wire(); calc(); };
+    wireDrop($("#qt_bb"), {purpose:"print", apply: r => { $("#qt_est").innerHTML = r.items.map((it,i) => estRow(it, i)).join(""); wire(); setDur("qt_min", r.seconds/60); if (r.units > 1) $("#qt_u").value = r.units; calc(); toast("Filled from " + r.name); }});
+    const save = () => { read(); if (!q.desc){ toast("Describe what the customer wants"); $("#qt_d").focus(); return false; } const c = quoteCalc(q); q.total = c.total; q.cost = c.cost;
+      const i = S.quotes.findIndex(x => x.id === q.id); if (i < 0) S.quotes.unshift(q); else S.quotes[i] = q; persist("quotes"); return true; };
+    m.querySelector("[data-x]").onclick = close;
+    $("#qt_save").onclick = () => { if (!save()) return; close(); filter.o = "quotes"; if (view !== "orders") go("orders"); else render(); toast("Quote saved"); };
+    $("#qt_img").onclick = () => { if (!save()) return; close(); quoteImage(S.quotes.find(x => x.id === q.id)); };
+    const acc = $("#qt_acc"); if (acc) acc.onclick = () => { if (!save()) return; close(); acceptQuote(S.quotes.find(x => x.id === q.id)); };
+    if (!isNew) $("#qt_del").onclick = () => { close(); trash("quotes", S.quotes.find(x => x.id === q.id)); render(); };
+  });
+}
+function acceptQuote(q){
+  const c = quoteCalc(q), o = {id:uid(), customer:q.customer, contact:q.contact, channel:S.settings.lastChannel||CHANNELS[0], paid:false, due:q.due, status:"new", discount:0, shipCharge:n(q.shipCharge), shipCost:n(q.shipCost), notes:q.notes||"", items:[], created:today(), kind:"special",
+    feePct:n(S.settings.feePct), packaging:n(S.settings.packaging), custom:{desc:q.desc, price:c.price, deposit:0, est:q.est||[], estMin:n(q.estMin), photo:null, quote:q.id, quotedCost:Math.round(c.cost*100)/100, design:Math.round(c.design*100)/100, mats:Math.round(c.mats*100)/100, fail:Math.round(c.fail*100)/100, units:n(q.units)||1}};
+  S.orders.unshift(o); q.status = "accepted"; q.orderId = o.id; q.acceptedAt = today(); persist("orders","quotes");
+  filter.o = "open"; if (view !== "orders") go("orders"); else render(); toast("Special order created from the quote"); setTimeout(() => orderForm(o), 60);
+}
+async function quoteImage(q){
+  const c = quoteCalc(q), W = 1080, pad = 70, cv = document.createElement("canvas"), x = cv.getContext("2d");
+  try{ await document.fonts.ready; }catch(e){}
+  const F = (w, sz, fam) => `${w} ${sz}px ${fam || '"Instrument Sans", system-ui, sans-serif'}`, mono = '"JetBrains Mono", ui-monospace, monospace';
+  const wrap = (txt, maxW, font) => { x.font = font; const out = []; String(txt).split(/\n/).forEach(par => { let line = ""; par.split(/\s+/).forEach(w => { const t = line ? line + " " + w : w; if (x.measureText(t).width > maxW && line){ out.push(line); line = w; } else line = t; }); out.push(line); }); return out; };
+  const desc = wrap(q.desc, W - pad*2, F(500, 32)), notes = q.notes ? wrap(q.notes, W - pad*2, F(400, 24)).slice(0,3) : [];
+  const rows = [["Pieces · الكمية", String(n(q.units)||1)], ...(q.due ? [["Ready by · موعد التسليم", fmtDate(q.due)]] : []), ...(n(q.shipCharge) ? [["Shipping · الشحن", money(q.shipCharge)]] : [])];
+  const H = 560 + desc.length*44 + rows.length*48 + 260 + notes.length*34 + 140; cv.width = W; cv.height = H;
+  const ink = "#10292c", muted = "#5f6c6d", teal = "#12535b", line = "#e2ddd7";
+  x.fillStyle = "#ffffff"; x.fillRect(0, 0, W, H); x.fillStyle = teal; x.fillRect(0, 0, W, 14);
+  x.save(); x.translate(pad, 70); const k = 230/960; x.scale(k, k); x.translate(-150, -540); x.strokeStyle = teal; x.lineWidth = 38; x.lineCap = "round"; x.lineJoin = "round";
+  [[[190,578],[285,745],[375,588],[465,745],[560,578]],[[600,745],[712,586],[822,745]],[[852,578],[963,745],[1074,578]]].forEach(pts => { x.beginPath(); pts.forEach(([a,b],i) => i ? x.lineTo(a,b) : x.moveTo(a,b)); x.stroke(); }); x.restore();
+  x.fillStyle = muted; x.font = F(500, 18); x.textAlign = "left"; x.fillText("P R I N T   S T U D I O", pad, 152);
+  x.textAlign = "right"; x.fillStyle = ink; x.font = F(600, 44, '"Outfit", system-ui, sans-serif'); x.fillText("Quote · عرض سعر", W - pad, 100);
+  x.font = F(500, 26); x.fillStyle = muted; x.fillText(quoteNo(q), W - pad, 140); x.fillText("Valid until " + new Date(quoteValidTo(q) + "T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}), W - pad, 176);
+  let y = 250; x.textAlign = "left"; x.fillStyle = muted; x.font = F(600, 20); x.fillText("FOR · العميل", pad, y);
+  x.fillStyle = ink; x.font = F(600, 34); x.fillText(q.customer || "Customer", pad, y + 46);
+  y = 380; x.fillStyle = muted; x.font = F(600, 20); x.fillText("YOUR ORDER · الطلب", pad, y); y += 48;
+  x.fillStyle = ink; x.font = F(500, 32); desc.forEach(t => { x.fillText(t, pad, y); y += 44; }); y += 10;
+  x.strokeStyle = line; x.lineWidth = 2; x.beginPath(); x.moveTo(pad, y); x.lineTo(W - pad, y); x.stroke(); y += 46;
+  rows.forEach(([l, v]) => { x.textAlign = "left"; x.fillStyle = muted; x.font = F(500, 26); x.fillText(l, pad, y); x.textAlign = "right"; x.fillStyle = ink; x.font = F(500, 26, mono); x.fillText(v, W - pad, y); y += 48; });
+  y += 10; x.fillStyle = "#f4f1ee"; x.fillRect(pad - 16, y - 40, W - pad*2 + 32, 72);
+  x.textAlign = "left"; x.fillStyle = ink; x.font = F(700, 32); x.fillText(`Total · الإجمالي (${cur()})`, pad, y + 6); x.textAlign = "right"; x.font = F(700, 38, mono); x.fillStyle = teal; x.fillText(money(c.total), W - pad, y + 8); y += 84;
+  if (c.deposit){ x.textAlign = "left"; x.fillStyle = muted; x.font = F(500, 26); x.fillText(`Deposit ${n(q.depositPct)}% · العربون للبدء`, pad, y); x.textAlign = "right"; x.fillStyle = ink; x.font = F(600, 28, mono); x.fillText(money(c.deposit), W - pad, y); y += 50; }
+  if (notes.length){ x.textAlign = "left"; x.fillStyle = muted; x.font = F(400, 24); notes.forEach(t => { x.fillText(t, pad, y); y += 34; }); }
+  x.fillStyle = teal; x.fillRect(0, H - 120, W, 120); x.fillStyle = "#ffffff"; x.textAlign = "center"; x.font = F(600, 28);
+  x.fillText(S.settings.invoiceThanks || "Thank you for choosing WAV · شكراً لاختيارك WAV", W/2, H - 70);
+  if (S.settings.invoiceContact){ x.font = F(400, 22); x.fillText(S.settings.invoiceContact, W/2, H - 34); }
+  const blob = await new Promise(r => cv.toBlob(r, "image/png")), url = URL.createObjectURL(blob), name = quoteNo(q) + ".png";
+  const text = [`WAV · عرض سعر ${quoteNo(q)}`, q.customer ? `العميل: ${q.customer}` : "", `الطلب: ${q.desc}`, `الكمية: ${n(q.units)||1}`, q.due ? `موعد التسليم: ${fmtDate(q.due)}` : "", n(q.shipCharge) ? `الشحن: ${money(q.shipCharge)}` : "", `الإجمالي: ${money(c.total)} ${cur()}`, c.deposit ? `العربون للبدء: ${money(c.deposit)} ${cur()}` : "", `العرض صالح حتى ${fmtDate(quoteValidTo(q))}`, q.notes || ""].filter(Boolean).join("\n");
+  const markSent = () => { if (q.status === "draft"){ q.status = "sent"; q.sentAt = today(); persist("quotes"); render(); } };
+  modal("Quote " + quoteNo(q), `<img src="${url}" alt="Quote" style="width:100%;border-radius:10px;border:1px solid var(--line)">
+    <p class="meta">Send the image, or copy it as a text message. Sending marks the quote as sent.</p>
+    <div class="foot" style="flex-wrap:wrap"><button class="btn" data-x>Close</button><button class="btn" id="qi_txt">Copy as text</button>${waNumber(q.contact)?`<a class="btn" id="qi_wa" target="_blank" rel="noopener" href="${waLink(q.contact, text)}">WhatsApp</a>`:""}<button class="btn primary" id="qi_send">Send image…</button></div>`, m => {
+    m.querySelector("[data-x]").onclick = close;
+    $("#qi_send").onclick = () => { markSent(); handOver(blob, name, "Quote"); };
+    $("#qi_txt").onclick = () => { markSent(); copyText(text, "Quote copied. Paste it in WhatsApp."); };
+    const wa = $("#qi_wa"); if (wa) wa.onclick = markSent;
+  });
+}
+function vQuotes(){
+  const list = [...S.quotes].sort((a,b) => String(b.created).localeCompare(String(a.created)));
+  if (!list.length) return `<div class="empty"><p>Price custom work before you agree on it. The calculator adds filament, printer time, failures, design time, materials, packaging and fees, then suggests a price for your target margin.</p><button class="btn primary" data-act="newQuote">Price a custom order</button></div>`;
+  const won = S.quotes.filter(q => q.status === "accepted").length, decided = S.quotes.filter(q => ["accepted","declined"].includes(q.status)).length;
+  return `${decided ? `<p class="meta" style="margin:0 2px 12px">${won} of ${decided} decided quotes accepted (${Math.round(won/decided*100)}%).</p>` : ""}<div class="tablewrap"><table data-compact><thead><tr><th>Customer</th><th>Work</th><th class="r">Price</th><th class="r">Profit</th><th>Status</th><th></th></tr></thead><tbody>${list.map(q => {
+    const c = quoteCalc(q), st = QSTATUS.find(s => s[0] === q.status) || QSTATUS[0], expired = ["draft","sent"].includes(q.status) && quoteValidTo(q) < today(), o = q.orderId ? S.orders.find(x => x.id === q.orderId) : null;
+    const act = o ? specialPrints(o) : [], actual = act.length ? act.reduce((a,x)=>a+n(x.cost),0) + n(o.custom?.design) + n(o.custom?.mats) + n(o.packaging) + n(o.shipCost) : 0;
+    return `<tr><td><div class="name">${esc(q.customer||"—")}</div><div class="meta">${quoteNo(q)} · ${fmtDate(q.created)}</div></td>
+      <td><div>${esc(q.desc.slice(0,70))}${q.desc.length>70?"…":""}</div><div class="meta">${n(q.units)||1} pc · ${hrs(q.estMin)}${n(q.designH)?` · ${g(q.designH)} h design`:""}${actual?` · <span style="color:var(--${actual > c.cost*1.1 ? "bad" : "good"})">cost ${money(actual)} vs quoted ${money(c.cost)}</span>`:""}</div></td>
+      <td class="r num k">${money(c.total)}</td><td class="r num" style="color:var(--${c.profit>=0?"ink":"bad"})">${money(c.profit)}</td>
+      <td class="k"><select data-qstatus="${q.id}" aria-label="Status" style="width:auto" ${q.status==="accepted"?"disabled":""}>${QSTATUS.filter(s => s[0] !== "accepted" || q.status === "accepted").map(s => `<option value="${s[0]}" ${s[0]===q.status?"selected":""}>${s[1]}</option>`).join("")}</select>${expired?` <span class="pill bad">Expired</span>`:""}</td>
+      <td class="r"><div class="row" style="justify-content:flex-end;flex-wrap:nowrap"><button class="btn sm ghost" data-qimg="${q.id}">Image</button><button class="btn sm ghost" data-qedit="${q.id}">Open</button>${q.status!=="accepted"?`<button class="btn sm" data-qacc="${q.id}">Accept</button>`:""}</div></td></tr>`; }).join("")}</tbody></table></div>`;
+}
+
+/* ---------- Customers & WhatsApp ---------- */
+const waNumber = c => { let d = String(c||"").replace(/[^\d+]/g, ""); if (!d || d.replace(/\D/g,"").length < 8) return ""; d = d.replace(/^\+/, "").replace(/^00/, ""); if (/^05\d{8}$/.test(d)) d = "966" + d.slice(1); else if (/^5\d{8}$/.test(d)) d = "966" + d; return d; };
+const waLink = (c, text) => `https://wa.me/${waNumber(c)}?text=${encodeURIComponent(text)}`;
+const custKey = o => waNumber(o.contact) || String(o.contact||"").trim().toLowerCase() || String(o.customer||"").trim().toLowerCase();
+function customers(){
+  const m = new Map();
+  S.orders.forEach(o => { if (!o.customer && !o.contact) return; const k = custKey(o); if (!k) return;
+    const c = m.get(k) || {key:k, name:o.customer||"", contact:o.contact||"", orders:[], spent:0, due:0, last:"", channels:{}, items:{}};
+    if (o.customer && (!c.name || String(orderDate(o)) >= c.last)) c.name = o.customer; if (o.contact && !c.contact) c.contact = o.contact;
+    c.orders.push(o); if (o.status !== "cancelled"){ if (o.status === "delivered") c.spent += orderTotal(o); c.due += orderDue(o); }
+    if (String(orderDate(o)) > c.last) c.last = String(orderDate(o)); c.channels[o.channel] = (c.channels[o.channel]||0) + 1;
+    (o.items||[]).forEach(i => c.items[i.product] = (c.items[i.product]||0) + n(i.qty)); m.set(k, c); });
+  return [...m.values()];
+}
+function orderMessage(o){
+  const nm = (o.customer||"").split(" ")[0], hi = nm ? `مرحباً ${nm} 👋` : "مرحباً 👋", no = orderNo(o), due = orderDue(o), dep = n(o.custom?.deposit);
+  const what = isSpecial(o) ? (o.custom?.desc||"طلبك الخاص") : (o.items||[]).map(i => `${n(i.qty)}× ${product(i.product)?.type || product(i.product)?.name || ""}${i.v ? " (" + vName(product(i.product), i.v) + ")" : ""}`).join("، ");
+  const pay = !o.paid && due ? `\nالمبلغ المتبقي: ${money(due)} ${cur()}` : "";
+  const t = {new:`${hi}\nاستلمنا طلبك ${no} من WAV ✨\n${what}\nالإجمالي: ${money(orderTotal(o))} ${cur()}${dep ? `\nالعربون المستلم: ${money(dep)} ${cur()}` : ""}${o.due ? `\nموعد التجهيز المتوقع: ${fmtDate(o.due)}` : ""}${pay}`,
+    printing:`${hi}\nطلبك ${no} الحين قيد الطباعة 🖨️\nنبلغك أول ما يجهز.`,
+    ready:`${hi}\nطلبك ${no} جاهز ✅${pay}\nوش يناسبك للاستلام أو التوصيل؟`,
+    delivered:`${hi}\nشكراً لاختيارك WAV 🤍\nنتمنى الطلب ${no} يعجبك، ويسعدنا نسمع رأيك أو نشوف صورته عندك.${pay}`,
+    cancelled:`${hi}\nتم إلغاء الطلب ${no}. إذا احتجت أي شي إحنا موجودين.`}[o.status] || `${hi}\nبخصوص طلبك ${no} من WAV.`;
+  return t + (S.settings.invoiceContact ? `\n\n${S.settings.invoiceContact}` : "");
+}
+function waForm(o){
+  const num = waNumber(o.contact);
+  modal("Message " + (o.customer || "customer"), `${num ? "" : `<div class="alert warn">No phone number on this order. Add one in Edit to open WhatsApp directly, or copy the message.</div>`}
+    <label class="f full">Message<textarea id="wa_t" style="min-height:180px">${esc(orderMessage(o))}</textarea></label>
+    <p class="meta">Written for the order's status (${(STATUSES.find(s=>s[0]===o.status)||[])[1]}). Edit it before sending if you like.</p>
+    <div class="foot"><button class="btn" data-x>Close</button><button class="btn" id="wa_c">Copy</button>${num ? `<a class="btn primary" id="wa_go" target="_blank" rel="noopener" href="#">Open WhatsApp</a>` : ""}</div>`, m => {
+    m.querySelector("[data-x]").onclick = close; $("#wa_c").onclick = () => copyText($("#wa_t").value, "Message copied");
+    const go0 = $("#wa_go"); if (go0){ const upd = () => go0.href = waLink(o.contact, $("#wa_t").value); upd(); $("#wa_t").oninput = upd; go0.onclick = () => { o.msgAt = new Date().toISOString(); persist("orders"); }; }
+  });
+}
+function vCustomers(){
+  const q = (filter.cq||"").toLowerCase(), sort = filter.cs || "spent";
+  const all = customers(), list = all.filter(c => !q || (c.name+" "+c.contact).toLowerCase().includes(q))
+    .sort(sort === "last" ? (a,b) => b.last.localeCompare(a.last) : sort === "orders" ? (a,b) => b.orders.length - a.orders.length || b.spent - a.spent : (a,b) => b.spent - a.spent || b.orders.length - a.orders.length);
+  const rep = all.filter(c => c.orders.filter(o => o.status !== "cancelled").length > 1).length, owe = all.reduce((a,c)=>a+c.due,0);
+  return head("Customers", `${all.length} customers · ${rep} came back for more${owe?` · <b class="num">${money(owe)} ${cur()}</b> unpaid`:""}`, `<input id="cq" type="search" placeholder="Search name or phone" value="${esc(filter.cq||"")}" style="width:200px"><select id="cs" aria-label="Sort">${[["spent","Top spenders"],["orders","Most orders"],["last","Most recent"]].map(([k,l]) => `<option value="${k}" ${sort===k?"selected":""}>${l}</option>`).join("")}</select>`) +
+  (list.length ? `<div class="tablewrap"><table data-compact><thead><tr><th>Customer</th><th class="r">Orders</th><th class="r">Spent</th><th>Last order</th><th>Usually buys</th><th></th></tr></thead><tbody>${list.map(c => {
+    const fav = Object.entries(c.items).sort((a,b)=>b[1]-a[1])[0], fp = fav && product(fav[0]), ch = Object.entries(c.channels).sort((a,b)=>b[1]-a[1])[0]?.[0] || "", cnt = c.orders.filter(o => o.status !== "cancelled").length;
+    return `<tr><td><div class="name">${esc(c.name||"—")}${cnt > 1 ? ` <span class="pill good">Returning</span>` : ""}</div><div class="meta">${esc([c.contact, ch].filter(Boolean).join(" · "))}</div></td><td class="r num">${cnt}</td><td class="r num k">${money(c.spent)}${c.due?`<div class="meta" style="color:var(--bad)">${money(c.due)} unpaid</div>`:""}</td><td class="num">${fmtDate(c.last)}</td><td>${fp ? esc(fp.name) + ` <span class="meta">×${fav[1]}</span>` : "—"}</td>
+      <td class="r"><div class="row" style="justify-content:flex-end;flex-wrap:nowrap">${waNumber(c.contact) ? `<a class="btn sm ghost" href="https://wa.me/${waNumber(c.contact)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}<button class="btn sm" data-cust="${esc(c.key)}">Orders</button></div></td></tr>`; }).join("")}</tbody></table></div>`
+    : `<div class="empty">${q ? "No customers match." : "Customers show up here from your orders. Add a name or phone to an order to see them."}</div>`);
+}
+function customerView(key){
+  const c = customers().find(x => x.key === key); if (!c) return;
+  modal(c.name || c.contact || "Customer", `<p class="meta" style="margin-top:0">${esc(c.contact||"")} · ${c.orders.length} order${c.orders.length>1?"s":""} · spent ${money(c.spent)} ${cur()}${c.due?` · ${money(c.due)} unpaid`:""}</p>
+    <div class="list" style="gap:0">${c.orders.sort((a,b)=>String(orderDate(b)).localeCompare(String(orderDate(a)))).map(o => `<div class="item"><div style="min-width:0"><div class="name">${orderNo(o)} <span class="pill ${(STATUSES.find(s=>s[0]===o.status)||[])[2]||"neutral"}">${(STATUSES.find(s=>s[0]===o.status)||[])[1]||o.status}</span></div><div class="meta">${fmtDate(orderDate(o))} · ${esc(isSpecial(o) ? (o.custom?.desc||"Special").slice(0,60) : (o.items||[]).map(i => `${n(i.qty)}× ${product(i.product)?.name||"?"}`).join(", "))}</div></div><span class="num">${money(orderTotal(o))}</span></div>`).join("")}</div>
+    <div class="foot"><button class="btn" data-x>Close</button>${waNumber(c.contact) ? `<a class="btn primary" href="https://wa.me/${waNumber(c.contact)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}</div>`, m => { m.querySelector("[data-x]").onclick = close; });
+}
+
+/* ---------- Event selling: a fast till for bazaars and exhibitions ---------- */
+const curEvent = () => S.events.find(e => !e.ended);
+const eventOrders = e => S.orders.filter(o => o.event === e.id && o.status !== "cancelled");
+const PAY = [["cash","Cash"],["card","Card"],["transfer","Transfer"]];
+let cart = [];
+function eventStats(e){
+  const os = eventOrders(e), by = {}, pay = {}; let units = 0;
+  os.forEach(o => { pay[o.payMethod||"cash"] = (pay[o.payMethod||"cash"]||0) + orderTotal(o); (o.items||[]).forEach(i => { const k = i.product + "|" + (i.v||""); by[k] = by[k] || {p:product(i.product), v:i.v, u:0, r:0}; by[k].u += n(i.qty); by[k].r += n(i.qty)*n(i.price); units += n(i.qty); }); });
+  const revenue = os.reduce((a,o)=>a+orderTotal(o),0), net = os.reduce((a,o)=>a+orderNet(o),0) - n(e.cost);
+  return {os, by:Object.values(by).sort((a,b)=>b.r-a.r), pay, units, revenue, net};
+}
+function eventSummary(e){
+  const s = eventStats(e);
+  return `<div class="strip" style="margin-bottom:16px"><div><div class="eyebrow">Sales</div><div class="kv">${money(s.revenue)}<small>${cur()}</small></div><div class="kd">${s.os.length} sale${s.os.length===1?"":"s"} · ${s.units} pieces</div></div>
+    <div><div class="eyebrow">Net profit</div><div class="kv" style="color:var(--${s.net>=0?"ink":"bad"})">${money(s.net)}</div><div class="kd">${n(e.cost)?`after ${money(e.cost)} event costs`:"after product costs and fees"}</div></div>
+    <div><div class="eyebrow">By payment</div><div class="kd" style="margin-top:6px">${PAY.map(([k,l]) => s.pay[k] ? `${l} <b class="num">${money(s.pay[k])}</b>` : "").filter(Boolean).join(" · ") || "—"}</div></div></div>
+    ${s.by.length ? `<div class="list" style="gap:0">${s.by.map(x => `<div class="item"><span>${esc(x.p?.name||"Deleted")} ${x.v ? `${vSw(x.p, x.v)}${esc(vName(x.p, x.v))}` : ""} <span class="meta">${esc(x.p?.type||"")}</span></span><span class="num">${x.u} · ${money(x.r)}</span></div>`).join("")}</div>` : ""}`;
+}
+function vEvent(){
+  const e = curEvent();
+  if (!e){
+    const past = [...S.events].sort((a,b) => String(b.date).localeCompare(String(a.date)));
+    return head("Event sales", "A quick till for bazaars and exhibitions. Every sale comes out of stock and goes into the event report.") + `<section class="panel ro-lock" style="max-width:560px"><h2>Start an event</h2><div class="form">
+      <label class="f full">Event name<input id="ev_n" placeholder="e.g. Riyadh Season bazaar"></label><label class="f">Date<input id="ev_d" type="date" value="${today()}"></label><label class="f">Booth &amp; other costs (${cur()})<input id="ev_c" type="number" step="1" min="0" placeholder="optional"></label></div>
+      <div class="foot"><button class="btn primary" data-act="startEvent">Start selling</button></div></section>
+      ${past.length ? `<h2 style="margin:28px 0 12px">Past events</h2><div class="list">${past.map(x => { const s = eventStats(x); return `<button class="item evrow" data-evr="${x.id}" style="width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit"><div style="min-width:0"><div class="name">${esc(x.name)}</div><div class="meta">${fmtDate(x.date)} · ${s.os.length} sales · ${s.units} pieces</div></div><span class="num">${money(s.revenue)}</span></button>`; }).join("")}</div>` : ""}`;
+  }
+  recompute();
+  const sellable = S.products.filter(p => isSelling(p) || n(p.stock) > 0).sort((a,b) => n(b.stock) - n(a.stock));
+  const tiles = sellable.map(p => { const left = n(p.stock) - cart.filter(c => c.product === p.id).reduce((a,c)=>a+c.qty,0);
+    return `<button class="tile ${left<=0?"out":""}" data-tile="${p.id}" ${left<=0?"disabled":""}>${p.photo?`<img data-photo="${p.id}" alt="">`:`<span class="tph">${esc(p.name)}</span>`}<span class="tn">${esc(p.type||p.name)}</span><span class="tm"><b class="num">${money(p.price)}</b><span class="meta">${left} left</span></span>${hasVar(p)?`<span class="tv">${p.variants.map(v => `<span class="sw" style="background:${hex(v.color)}" title="${esc(v.name)}"></span>`).join("")}</span>`:""}</button>`; }).join("");
+  const total = cart.reduce((a,c)=>a+c.qty*c.price,0) - n(filter.evDisc);
+  return head(e.name, `${fmtDate(e.date)} · selling now`, `<button class="btn" data-act="eventReport">Report</button><button class="btn danger" data-act="endEvent">End event</button>`) + `
+    <div class="pos"><div class="tiles">${tiles || `<div class="empty">No products in stock.</div>`}</div>
+    <aside class="cart panel"><h2>Sale</h2>${cart.length ? `<div class="list" style="gap:6px">${cart.map((c,i) => { const p = product(c.product); return `<div class="cline"><span style="min-width:0">${esc(p?.type||p?.name||"")}${c.v?` <span class="meta">${esc(vName(p, c.v))}</span>`:""}<span class="meta" style="display:block">${money(c.price)}</span></span><div class="stepper"><button class="btn sm" data-cq="${i}" data-d="-1" aria-label="One less">−</button><span class="num" style="min-width:24px;text-align:center">${c.qty}</span><button class="btn sm" data-cq="${i}" data-d="1" aria-label="One more">+</button></div></div>`; }).join("")}</div>
+      <div class="form" style="margin-top:12px"><label class="f">Discount<input id="ev_disc" type="number" min="0" step="1" value="${n(filter.evDisc)||""}" placeholder="0"></label><label class="f">Customer phone<input id="ev_ph" inputmode="tel" placeholder="optional" value="${esc(filter.evPh||"")}"></label></div>
+      <div class="seg" role="radiogroup" aria-label="Payment" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px">${PAY.map(([k,l]) => `<label><input type="radio" name="ev_pay" value="${k}" ${(filter.evPay||"cash")===k?"checked":""}>${l}</label>`).join("")}</div>
+      <div class="ctot"><span>Total</span><b class="num">${money(total)} ${cur()}</b></div>
+      <div class="foot" style="margin-top:8px"><button class="btn" data-act="clearCart">Clear</button><button class="btn primary" data-act="checkout">Complete sale</button></div>` : `<p class="meta">Tap a product to add it.</p>`}</aside></div>
+    <section class="panel" style="margin-top:20px"><h2>So far today</h2>${eventSummary(e)}</section>`;
+}
+function addToCart(p, v){ const c = cart.find(x => x.product === p.id && (x.v||"") === (v||"")); if (c) c.qty++; else cart.push({product:p.id, v:v||"", qty:1, price:n(p.price)}); render(); }
+function tapTile(pid){ const p = product(pid); if (!p) return;
+  if (hasVar(p)){ const opts = Object.keys(p.vstock||{}).filter(k => vQty(p, k) - cart.filter(c => c.product === p.id && (c.v||"") === k).reduce((a,c)=>a+c.qty,0) > 0); if (!opts.length) return toast("Out of stock");
+    if (opts.length === 1) return addToCart(p, opts[0]);
+    return modal(p.type || p.name, `<div class="sheet">${opts.map(k => `<button data-pick="${k}"><span class="row" style="gap:8px">${vSw(p, k)}${esc(vName(p, k))}</span><small>${vQty(p, k)} left</small></button>`).join("")}</div>`, m => m.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => { close(); addToCart(p, b.dataset.pick); })); }
+  addToCart(p, ""); }
+function checkout(){
+  const e = curEvent(); if (!e || !cart.length) return; recompute();
+  const over = cart.find(c => { const p = product(c.product); return (c.v && hasVar(p) ? vQty(p, c.v) : n(p.stock)) < cart.filter(x => x.product === c.product && (x.v||"") === (c.v||"")).reduce((a,x)=>a+x.qty,0); });
+  if (over) return toast("Not enough stock for " + (product(over.product)?.name||"an item"));
+  const pay = (document.querySelector('input[name="ev_pay"]:checked')||{}).value || "cash", ph = ($("#ev_ph")?.value||"").trim();
+  const o = {id:uid(), customer:"", contact:ph, channel:"Bazaar / exhibition", paid:true, status:"delivered", deliveredAt:today(), created:today(), due:"", discount:n($("#ev_disc")?.value), shipCharge:0, shipCost:0, feePct: pay === "cash" ? 0 : n(S.settings.feePct), packaging:0, notes:e.name, event:e.id, payMethod:pay,
+    items:cart.map(c => ({product:c.product, qty:c.qty, price:c.price, ...(c.v ? {v:c.v} : {})}))};
+  o.deliveredTs = new Date().toISOString(); S.orders.unshift(o); persist("orders");
+  const tot = orderTotal(o); cart = []; filter.evDisc = 0; filter.evPh = ""; render(); toast(`Sold · ${money(tot)} ${cur()}`);
+}
+
+/* ---------- Store export: one row per product, or per colour ---------- */
+function storeCSV(){
+  const r2 = v => Math.round(n(v)*100)/100; recompute(); const q = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
+  const rows = [["Product name","SKU","Price","Cost","Quantity","Category","For","Colour","Tags","Weight (g)","Description"]];
+  S.products.filter(p => stageOf(p) !== "retired" && stageOf(p) !== "idea").forEach(p => {
+    const base = [p.type || p.name, p.name, r2(p.price), r2(unitCost(p)), n(p.stock), p.pcat || "", audLabel(p.audience), "", (p.tags||[]).join(", "), Math.round(bomGrams(p)), p.notes || ""];
+    if (hasVar(p)) p.variants.forEach(v => rows.push([base[0], p.name + "-" + String(v.name).toUpperCase().replace(/\s+/g,"-"), base[2], base[3], vQty(p, v.id), base[5], base[6], v.name, base[8], base[9], base[10]]));
+    else rows.push(base); });
+  return "\ufeff" + rows.map(r => r.map(q).join(",")).join("\r\n");
+}
+function exportStore(){ const blob = new Blob([storeCSV()], {type:"text/csv;charset=utf-8"}), name = "wav-products-for-store-" + today() + ".csv";
+  modal("Products for your store", `<p class="meta" style="margin-top:0">A CSV with name, SKU (your code), price, stock, category and one row per colour. In Salla or Zid, open product import, upload this file and match the columns. Retired and idea-stage products are left out.</p>
+    <div class="foot"><button class="btn" data-x>Close</button><button class="btn primary" id="st_dl">Download CSV</button></div>`, m => { m.querySelector("[data-x]").onclick = close; $("#st_dl").onclick = () => handOver(blob, name, "Store CSV"); }); }
+
+/* ---------- This week on the overview ---------- */
+function weekSummary(){
+  const d0 = addDays(today(), -6), p0 = addDays(today(), -13), p1 = addDays(today(), -7), inR = (o, a, b) => { const d = String(orderDate(o)); return d >= a && d <= b; };
+  const del = S.orders.filter(o => o.status === "delivered"), now = del.filter(o => inR(o, d0, today())), prev = del.filter(o => inR(o, p0, p1));
+  const rv = a => a.reduce((x,o)=>x+orderTotal(o),0), r1 = rv(now), r0 = rv(prev), ch = r0 ? Math.round((r1-r0)/r0*100) : null;
+  const units = {}; now.forEach(o => (o.items||[]).forEach(i => units[i.product] = (units[i.product]||0) + n(i.qty))); const top = Object.entries(units).sort((a,b)=>b[1]-a[1])[0];
+  const dueSoon = S.orders.filter(o => OPEN.includes(o.status) && o.due && o.due <= addDays(today(), 7)).length, pr = S.prints.filter(x => String(x.date) >= d0);
+  return `<section class="panel"><div class="row" style="justify-content:space-between"><h2>This week</h2><span class="meta">last 7 days</span></div><div class="wk">
+    <div><span class="meta">Sales</span><b class="num">${money(r1)}</b><span class="meta">${ch === null ? (r1 ? "nothing the week before" : "—") : `<span style="color:var(--${ch>=0?"good":"bad"})">${ch>=0?"▲":"▼"} ${Math.abs(ch)}%</span> vs week before`}</span></div>
+    <div><span class="meta">Orders delivered</span><b class="num">${now.length}</b><span class="meta">${Object.values(units).reduce((a,x)=>a+x,0)} pieces</span></div>
+    <div><span class="meta">Best seller</span><b>${top ? esc(product(top[0])?.type || product(top[0])?.name || "—") : "—"}</b><span class="meta">${top ? top[1] + " sold" : ""}</span></div>
+    <div><span class="meta">Due in 7 days</span><b class="num">${dueSoon}</b><span class="meta">${pr.length} prints · ${hrs(pr.reduce((a,x)=>a+n(x.minutes),0))}</span></div></div></section>`;
+}
+
 function vReports(){
   const per = filter.rp || "all";
   const now = today().slice(0,7);
@@ -1733,22 +2026,24 @@ const STATUSES = [["new","New","neutral"],["printing","Printing","warn"],["ready
 const CHANNELS = ["Online store","Instagram","WhatsApp","TikTok","Snapchat","In person","Bazaar / exhibition","Other"];
 const isSpecial = o => o && o.kind === "special";
 function specialPrints(o){ return S.prints.filter(pr => pr.order === o.id); }
-function specialEstimate(o){ const c = o.custom||{}; return materialCost((c.est||[]).map(e => ({spoolId:e.spoolId, grams:e.grams}))) + n(c.estMin)/60*runRate(); }
+function specialEstimate(o){ const c = o.custom||{}; return materialCost((c.est||[]).map(e => ({spoolId:e.spoolId, grams:e.grams}))) + n(c.estMin)/60*runRate() + n(c.fail) + n(c.design) + n(c.mats); }
 function orderSub(o){ return isSpecial(o) ? n(o.custom?.price) : (o.items||[]).reduce((a,i)=>a+n(i.qty)*n(i.price),0); }
 function orderDue(o){ return o.paid ? 0 : Math.max(0, orderTotal(o) - n(o.custom?.deposit)); }
 function orderTotal(o){ return orderSub(o) - n(o.discount) + n(o.shipCharge); }
 function orderFees(o){ return orderTotal(o) * n(o.feePct ?? S.settings.feePct)/100; }
 function orderNet(o){ return orderTotal(o) - orderFees(o) - n(o.shipCost) - n(o.packaging ?? S.settings.packaging) - orderCost(o); }
 function orderDate(o){ return o.deliveredAt || o.created || o.due || ""; }
-function orderCost(o){ if (isSpecial(o)){ const ps = specialPrints(o); return ps.length ? ps.reduce((a,x)=>a+n(x.cost),0) : specialEstimate(o); } return (o.items||[]).reduce((a,i)=>{ const p=product(i.product); return a + n(i.qty)*(p?(n(p.avgCost)||unitCost(p)):0); },0); }
+function orderCost(o){ if (isSpecial(o)){ const ps = specialPrints(o); return ps.length ? ps.reduce((a,x)=>a+n(x.cost),0) + n(o.custom?.design) + n(o.custom?.mats) : specialEstimate(o); } return (o.items||[]).reduce((a,i)=>{ const p=product(i.product); return a + n(i.qty)*(p?(n(p.avgCost)||unitCost(p)):0); },0); }
 function vOrders(){
   const f = filter.o || "open";
+  const tabs0 = `<div class="tabs">${[["open","Open"],["delivered","Delivered"],["all","All"],["quotes","Quotes"]].map(([k,l])=>`<button data-of="${k}" aria-pressed="${f===k}">${l}${k==="quotes" && S.quotes.filter(q => ["draft","sent"].includes(q.status)).length ? ` <span class="num">${S.quotes.filter(q => ["draft","sent"].includes(q.status)).length}</span>` : ""}</button>`).join("")}</div>`;
+  if (f === "quotes") return head("Orders", "Quotes for custom work. Accept one to turn it into a special order.", tabs0 + `<button class="btn primary" data-act="newQuote">New quote</button>`) + vQuotes();
   const olim = filter.on || 100;
   const allO = S.orders.filter(o => f==="all" || (f==="open" ? !["delivered","cancelled"].includes(o.status) : o.status===f))
     .sort((a,b) => f==="open" ? (String(a.due||"9999").localeCompare(String(b.due||"9999")) || String(a.created||"").localeCompare(String(b.created||""))) : String(orderDate(b)).localeCompare(String(orderDate(a))));
   const list = allO.slice(0, olim);
   const unpaid = S.orders.filter(o=>!o.paid && o.status!=="cancelled").reduce((a,o)=>a+orderDue(o),0);
-  return head("Orders", `Delivered orders leave stock automatically.${unpaid?` <b class="num">${money(unpaid)} ${cur()}</b> still unpaid.`:""}`, `<div class="tabs">${[["open","Open"],["delivered","Delivered"],["all","All"]].map(([k,l])=>`<button data-of="${k}" aria-pressed="${f===k}">${l}</button>`).join("")}</div><button class="btn primary" data-act="newOrder">New order</button>`) +
+  return head("Orders", `Delivered orders leave stock automatically.${unpaid?` <b class="num">${money(unpaid)} ${cur()}</b> still unpaid.`:""}`, tabs0 + `<button class="btn" data-act="newQuote">Quote</button><button class="btn primary" data-act="newOrder">New order</button>`) +
   (list.length ? `<div class="tablewrap"><table data-compact><thead><tr><th>Customer</th><th>Items</th><th>Due</th><th class="r">Total</th><th class="r">Net profit</th><th>Payment</th><th>Status</th><th></th></tr></thead><tbody>${list.map(o=>{
     const st = STATUSES.find(s=>s[0]===o.status)||STATUSES[0], t=orderTotal(o);
     const short = (o.items||[]).some(i=>{const p=product(i.product);return p && (i.v && hasVar(p) ? vQty(p, i.v) : n(p.stock))<n(i.qty)}) && !["delivered","cancelled"].includes(o.status);
@@ -1756,7 +2051,7 @@ function vOrders(){
     <td>${isSpecial(o) ? `<div class="pname">${o.custom?.photo?`<img class="thumb" data-ophoto="${o.id}" alt="" width="44" height="44">`:""}<div style="min-width:0"><div><span class="pill neutral">Special</span> ${esc((o.custom?.desc||"").slice(0,70))}${(o.custom?.desc||"").length>70?"…":""}</div><div class="meta">${specialPrints(o).length ? `${specialPrints(o).length} print${specialPrints(o).length>1?"s":""} · cost ${money(orderCost(o))}` : `estimated cost ${money(orderCost(o))}`}</div></div></div>` : (o.items||[]).map(i=>`<div>${n(i.qty)}× ${esc(product(i.product)?.name||"?")}${i.v?` ${vSw(product(i.product), i.v)}${esc(vName(product(i.product), i.v))}`:""} <span class="meta">${esc(product(i.product)?.type||"")}</span></div>`).join("")}${short?`<span class="pill warn">Not enough stock</span>`:""}</td>
     <td class="num">${fmtDate(o.due)}</td><td class="r num k">${money(t)}</td><td class="r num" style="color:var(--${orderNet(o)>=0?"ink":"bad"})">${money(orderNet(o))}</td><td><button class="btn ghost sm" style="padding:0" data-paid="${o.id}" title="Toggle payment">${o.paid?`<span class="pill good">Paid</span>`:n(o.custom?.deposit)?`<span class="pill warn">Deposit ${money(o.custom.deposit)}</span>`:`<span class="pill warn">Unpaid</span>`}</button></td>
     <td class="k"><select data-ostatus="${o.id}" aria-label="Status" style="width:auto">${STATUSES.map(s=>`<option value="${s[0]}" ${s[0]===o.status?"selected":""}>${s[1]}</option>`).join("")}</select></td>
-    <td class="r"><div class="row" style="justify-content:flex-end;flex-wrap:nowrap">${isSpecial(o) && !["delivered","cancelled"].includes(o.status)?`<button class="btn sm" data-print="order:${o.id}">Print</button>`:""}<button class="btn sm ghost" data-inv="${o.id}">Invoice</button><button class="btn sm ghost" data-edito="${o.id}">Edit</button></div></td></tr>`;}).join("")}</tbody></table></div>${allO.length > olim ? `<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-more="on" data-n="${olim+100}">Show ${Math.min(100, allO.length-olim)} more of ${allO.length}</button></div>` : ""}`
+    <td class="r"><div class="row" style="justify-content:flex-end;flex-wrap:nowrap">${isSpecial(o) && !["delivered","cancelled"].includes(o.status)?`<button class="btn sm" data-print="order:${o.id}">Print</button>`:""}<button class="btn sm ghost" data-wa="${o.id}" aria-label="WhatsApp message to ${esc(o.customer||"customer")}">WhatsApp</button><button class="btn sm ghost" data-inv="${o.id}">Invoice</button><button class="btn sm ghost" data-edito="${o.id}">Edit</button></div></td></tr>`;}).join("")}</tbody></table></div>${allO.length > olim ? `<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-more="on" data-n="${olim+100}">Show ${Math.min(100, allO.length-olim)} more of ${allO.length}</button></div>` : ""}`
   : `<div class="empty">No orders here.</div>`);
 }
 
@@ -1802,6 +2097,12 @@ function vSettings(){
     <label class="f">Payment / platform fee %<input id="s_fee" type="number" step="0.1" value="${n(s.feePct)}"></label>
     <label class="f">Packaging per order<input id="s_pack" type="number" step="0.01" value="${n(s.packaging)}"></label>
     <label class="f">Target profit margin %<input id="s_tm" type="number" step="1" value="${n(s.targetMargin)}"></label>
+    <div class="full eyebrow" style="margin-top:6px">Quotes for custom work</div>
+    <label class="f">Design rate per hour<input id="s_dr" type="number" step="1" min="0" value="${n(qset().designRate)}"></label>
+    <label class="f">Deposit to start %<input id="s_dp" type="number" step="5" min="0" max="100" value="${n(qset().depositPct)}"></label>
+    <label class="f">Rush job extra %<input id="s_rush" type="number" step="5" min="0" value="${n(qset().rushPct)}"></label>
+    <label class="f">Quote valid for (days)<input id="s_qv" type="number" min="1" value="${qset().validDays}"></label>
+    <label class="f">Round quote prices up to<select id="s_rt">${[1,5,10,25].map(v => `<option value="${v}" ${qset().roundTo===v?"selected":""}>${v} ${cur()}</option>`).join("")}</select></label>
     <p class="meta full">The fee is the cut your store platform or payment gateway takes from each order. Suggested prices aim for the target margin after this fee.</p>
     <p class="meta full">Each print hour costs <b class="num">${money(runRate())} ${cur()}</b>. Unit cost = filament grams × price per gram + hours × ${money(runRate())} + extras (magnets, NFC chips…).</p>
   </div><div class="foot"><button class="btn primary" data-act="saveSettings">Save settings</button></div></section>
@@ -1823,7 +2124,7 @@ function productForm(p){
   const isNew = !p; p = p ? JSON.parse(JSON.stringify(p)) : {id:uid(), name:"WAV"+String(S.products.length+1).padStart(3,"0"), type:"", minutes:60, extras:0, price:0, min:5, stock:0, avgCost:0, materials:[{spoolId:S.spools[0]?.id||"", grams:0}]};
   if (!p.materials || !p.materials.length) p.materials = [{spoolId:p.spoolId||S.spools[0]?.id||"", grams:n(p.grams)}];
   const ptags = (p.tags||[]).map(normTag).filter(Boolean);
-  const varRow = (v,i) => `<div class="mat vrow" data-vi="${esc(v.id)}"><input data-vc type="color" value="${hex(v.color)}" aria-label="Colour swatch"><input data-vn value="${esc(v.name)}" placeholder="Colour name, e.g. Black" aria-label="Colour name"><select data-vsp aria-label="Filament for this colour"><option value="">Same as recipe</option>${S.spools.map(s => `<option value="${s.id}" ${s.id===v.spoolId?"selected":""}>${esc(s.name.trim())}</option>`).join("")}</select><button class="btn sm ghost" data-vdel type="button" aria-label="Remove colour">✕</button></div>`;
+  const varRow = (v,i) => `<div class="mat vrow" data-vi="${esc(v.id)}"><input data-vc type="color" value="${hex(v.color)}" aria-label="Colour swatch"><input data-vn value="${esc(v.name)}" placeholder="Colour name, e.g. Black" aria-label="Colour name"><select data-vsp aria-label="Filament for this colour"><option value="">Same as recipe</option>${S.spools.map(s => `<option value="${s.id}" ${s.id===v.spoolId?"selected":""}>${esc(s.name.trim())}</option>`).join("")}</select><input data-vmin type="number" min="0" value="${n(v.min)||""}" placeholder="Min" aria-label="Minimum stock for this colour"><button class="btn sm ghost" data-vdel type="button" aria-label="Remove colour">✕</button></div>`;
   const matRow = (m,i) => `<div class="mat" data-mi="${i}"><select data-mspool aria-label="Spool">${spoolOptions(m.spoolId)}</select><input data-mg type="number" step="0.01" min="0" value="${n(m.grams)}" aria-label="Grams"><button class="btn sm ghost" data-mdel aria-label="Remove">✕</button></div>`;
   modal(isNew?"Add product":"Edit "+p.name, `<div class="form">
     <div class="f full"><span>Photo</span><div class="photo-pick"><img id="p_photo_img" ${p.photo?`data-photo="${p.id}"`:""} alt="" ${p.photo?"":'style="visibility:hidden"'}><div class="row"><button class="btn sm" type="button" id="p_photo_pick">${p.photo?"Change photo":"Add photo"}</button><button class="btn sm ghost danger" type="button" id="p_photo_del" ${p.photo?"":"hidden"}>Remove</button></div></div></div>
@@ -1836,7 +2137,7 @@ function productForm(p){
     <div class="f full"><span>Extra tags <span class="meta" style="font-weight:400">optional: season, theme, colour</span></span><div class="tagin" id="p_tags"><input id="p_tagin" list="p_taglist" placeholder="Type a tag and press Enter" aria-label="Add tag" enterkeyhint="done"></div><datalist id="p_taglist">${allTags().map(t => `<option value="${esc(t.name)}">`).join("")}</datalist><div class="tagsug" id="p_tagsug"></div></div>
     ${bambuDrop("p_bb", "Fill the recipe from a Bambu Studio sliced file")}
     <div class="full"><div class="eyebrow" style="margin-bottom:6px">Colours <span class="meta" style="text-transform:none;letter-spacing:0;font-weight:400">optional · each colour gets its own stock</span></div><div id="pvars" class="list" style="gap:6px">${(p.variants||[]).map(varRow).join("")}</div>
-      <button class="btn sm" id="addVar" type="button" style="margin-top:6px">Add colour option</button><p class="meta" id="pvar_note" style="margin:6px 0 0">${hasVar(p) ? "Pick a filament to swap the main colour of the recipe when you print that colour." : "Selling the same design in several colours? Add them here to count stock per colour."}</p></div>
+      <button class="btn sm" id="addVar" type="button" style="margin-top:6px">Add colour option</button><p class="meta" id="pvar_note" style="margin:6px 0 0">${hasVar(p) ? "Pick a filament to swap the main colour of the recipe when you print that colour. Min = the stock you want to keep for that colour; the restock plan uses it." : "Selling the same design in several colours? Add them here to count stock per colour."}</p></div>
     <div class="full"><div class="eyebrow" style="margin-bottom:6px">Filament per unit (g)</div><div class="list" id="mats" style="gap:6px">${p.materials.map(matRow).join("")}</div><button class="btn sm" id="addMat" style="margin-top:6px">Add colour</button></div>
     ${durField("p_min", p.minutes, "Print time per piece")}
     <div class="full"><div class="eyebrow" style="margin-bottom:6px">Other materials per piece</div><div id="psups" class="list" style="gap:6px">${(p.supplies||[]).map((x,i) => supRow(x,i)).join("")}</div>
@@ -1851,7 +2152,7 @@ function productForm(p){
     <div class="full calc" id="pcalc"></div>
   </div><div class="foot">${isNew?"":`<button class="btn danger" id="pdel" style="margin-right:auto">Delete</button>`}<button class="btn" data-x>Cancel</button><button class="btn primary" id="psave">Save</button></div>`, m => {
     const read = () => { p.materials = [...m.querySelectorAll("[data-mi]")].map(r=>({spoolId:r.querySelector("[data-mspool]").value, grams:n(r.querySelector("[data-mg]").value)}));
-      p.variants = [...m.querySelectorAll("[data-vi]")].map(r => ({id:r.dataset.vi, name:normTag(r.querySelector("[data-vn]").value), color:r.querySelector("[data-vc]").value, spoolId:r.querySelector("[data-vsp]").value})).filter(v => v.name);
+      p.variants = [...m.querySelectorAll("[data-vi]")].map(r => ({id:r.dataset.vi, name:normTag(r.querySelector("[data-vn]").value), color:r.querySelector("[data-vc]").value, spoolId:r.querySelector("[data-vsp]").value, min:n(r.querySelector("[data-vmin]").value)})).filter(v => v.name);
       if (!p.variants.length) delete p.variants;
       p.supplies = [...m.querySelectorAll("[data-si]")].map(r => ({supplyId:r.querySelector("[data-ssup]").value, qty:n(r.querySelector("[data-sq]").value)})).filter(x => x.qty > 0); Object.assign(p,{name:$("#p_name").value.trim(), type:$("#p_type").value.trim(), minutes:n($("#p_min").value), extras:n($("#p_ext").value), price:n($("#p_price").value), min:n($("#p_minst").value), stock:n($("#p_stock").value), flush:n($("#p_flush").value), perPlate:Math.max(1, Math.round(n($("#p_plate").value)||1)), nfc:$("#p_nfc").checked, audience:(m.querySelector('input[name="p_aud"]:checked')||{}).value||"", pcat:normTag($("#p_pcat").value), tags:[...ptags], stage:(m.querySelector('input[name="p_stage"]:checked')||{}).value||"prod"}); p.category = ["idea","dev"].includes(p.stage) ? "prototype" : "final"; p.grams = Math.round(p.materials.reduce((a,x)=>a+x.grams,0)*100)/100; };
     const calc = () => { read(); const k=costParts(p), c=k.total, pr=n(p.price)-c; $("#pcalc").innerHTML = `<div>Filament<b>${money(k.fil)}</b></div><div>Colour-change waste<b>${money(k.flush)}</b></div><div>Printer time<b>${money(k.time)}</b></div><div>Failure allowance<b>${money(k.fail)}</b><small>${Math.round(k.fr*100)}% fail rate</small></div>${k.mats?`<div>Materials<b>${money(k.mats)}</b></div>`:""}${k.extras?`<div>Extras<b>${money(k.extras)}</b></div>`:""}<div>Unit cost<b>${money(c)}</b></div><div>Profit<b style="color:var(--${pr>=0?"good":"bad"})">${money(pr)}</b></div><div>Suggested price<b>${suggestPrice(c)?money(suggestPrice(c)):"—"}</b><button class="btn sm ghost" type="button" id="useSug" style="padding:0;margin-top:2px">Use it</button></div>`; const u=$("#useSug"); if (u) u.onclick = () => { $("#p_price").value = suggestPrice(c); calc(); }; };
@@ -2356,7 +2657,7 @@ function orderForm(o, preset){
   const vSel = it => { const p = product(it.product); return hasVar(p) ? `<select data-ov aria-label="Colour">${vOptions(p, it.v || p.variants[0].id, true)}</select>` : `<span data-ovx hidden></span>`; };
   const itemRow = (it,i) => `<div class="mat oitem" data-oi="${i}" style="grid-template-columns:minmax(0,1fr) 70px 90px auto"><select data-op aria-label="Product">${S.products.map(p=>`<option value="${p.id}" ${p.id===it.product?"selected":""}>${esc(p.name)} · ${esc(p.type)}</option>`).join("")}</select>${vSel(it)}<input data-oq type="number" min="1" value="${n(it.qty)}" aria-label="Quantity"><input data-opr type="number" step="0.01" value="${n(it.price)}" aria-label="Unit price"><button class="btn sm ghost" data-odel aria-label="Remove">✕</button></div>`;
   modal(isNew?"New order":"Edit order", `<div class="form">
-    <label class="f">Customer<input id="o_c" value="${esc(o.customer)}"></label>
+    <label class="f">Customer<input id="o_c" list="o_cl" value="${esc(o.customer)}" autocomplete="off"><datalist id="o_cl">${customers().map(c => `<option value="${esc(c.name)}">`).join("")}</datalist></label>
     <label class="f">Phone / handle<input id="o_ct" value="${esc(o.contact)}"></label>
     <div class="f full"><span>Order type</span><div class="seg" role="radiogroup" aria-label="Order type" style="grid-template-columns:repeat(2,minmax(0,1fr))">
       <label><input type="radio" name="otype" value="products" ${!isSpecial(o)?"checked":""} ${S.products.length?"":"disabled"}>Products<small>from your product list</small></label>
@@ -2393,7 +2694,8 @@ function orderForm(o, preset){
     const calc = () => { read(); const t=orderTotal(o), nt=orderNet(o), sp = isSpecial(o); $("#ocalc").innerHTML = `<div>Total<b>${money(t)}</b></div><div>${sp ? (specialPrints(o).length ? "Real cost" : "Estimated cost") : "Products cost"}<b>${money(orderCost(o))}</b></div>${sp && n(o.custom.deposit) && !o.paid ? `<div>Still to collect<b>${money(orderDue(o))}</b></div>` : ""}<div>Fees + packaging<b>${money(orderFees(o)+n(S.settings.packaging))}</b></div><div>Net profit<b style="color:var(--${nt>=0?"good":"bad"})">${money(nt)}</b></div>`; };
     const wire = () => { m.querySelectorAll("[data-odel]").forEach(b => b.onclick = () => { b.closest("[data-oi]").remove(); calc(); }); m.querySelectorAll("[data-op]").forEach(sel => sel.onchange = () => { const row = sel.closest("[data-oi]"); row.querySelector("[data-opr]").value = n(product(sel.value)?.price); const old = row.querySelector("[data-ov],[data-ovx]"); old.outerHTML = vSel({product:sel.value}); calc(); }); };
     const wireEst = () => m.querySelectorAll("[data-edel]").forEach(b => b.onclick = () => { b.closest("[data-ei]").remove(); calc(); });
-    m.addEventListener("input", calc); m.addEventListener("change", e => { if (e.target.name === "otype") showSec(); calc(); }); wire(); wireEst(); showSec(); calc(); hydratePhotos(m);
+    m.addEventListener("input", calc); m.addEventListener("change", e => { if (e.target.name === "otype") showSec(); calc(); });
+    $("#o_c").addEventListener("change", () => { const k = customers().find(c => c.name === $("#o_c").value.trim()); if (k && !$("#o_ct").value.trim()) $("#o_ct").value = k.contact; }); wire(); wireEst(); showSec(); calc(); hydratePhotos(m);
     $("#addItem").onclick = () => { if (!S.products.length) return; $("#oitems").insertAdjacentHTML("beforeend", itemRow({product:S.products[0].id, qty:1, price:n(S.products[0].price)}, Date.now())); wire(); calc(); };
     $("#addEst").onclick = () => { $("#oest").insertAdjacentHTML("beforeend", estRow({spoolId:S.spools[0]?.id, grams:0}, Date.now())); wireEst(); };
     wireDrop($("#o_bb"), {purpose:"print", apply: r => {
@@ -2481,12 +2783,16 @@ function bind(){
   M.querySelectorAll("[data-act]").forEach(b => b.onclick = () => ({
     newExpense:()=>expenseForm(), newProduct:()=>productForm(), newPrint:()=>printForm(), newSpool:()=>spoolForm(), newOrder:()=>orderForm(),
     import:importFile, export:exportFile,
-    newPO:()=>poForm(), newSupply:()=>supplyForm(), clearTags:()=>{ filter.tags = []; filter.aud = ""; filter.pcat = ""; render(); }, manageTags:()=>manageTagsForm(),
+    newPO:()=>poForm(), newSupply:()=>supplyForm(), newQuote:()=>quoteForm(), exportStore:()=>exportStore(),
+    startEvent:()=>{ const nm = $("#ev_n").value.trim(); if (!nm){ toast("Name the event"); $("#ev_n").focus(); return; } S.events.push({id:uid(), name:nm, date:$("#ev_d").value||today(), cost:n($("#ev_c").value), started:new Date().toISOString()}); cart = []; persist("events"); render(); toast("Event started. Tap products to sell."); },
+    endEvent:()=>{ const e = curEvent(); if (!e) return; if (cart.length && !confirmOnce($("[data-act=endEvent]"), "There's an unfinished sale. Tap again to end anyway.")) return; e.ended = new Date().toISOString(); cart = []; persist("events"); render(); const s = eventStats(e); toast(`Event ended · ${money(s.revenue)} ${cur()} from ${s.os.length} sales`); },
+    eventReport:()=>{ const e = curEvent(); if (e) modal(e.name, eventSummary(e) + `<div class="foot"><button class="btn" data-x>Close</button></div>`, m => m.querySelector("[data-x]").onclick = close); },
+    clearCart:()=>{ cart = []; filter.evDisc = 0; render(); }, checkout:()=>checkout(), clearTags:()=>{ filter.tags = []; filter.aud = ""; filter.pcat = ""; render(); }, manageTags:()=>manageTagsForm(),
     poFromSug:()=>{ const sug = reorderSuggestions(), picked = [...document.querySelectorAll("[data-reo]")].filter(c => c.checked).map(c => sug[+c.dataset.reo]).filter(Boolean); if (!picked.length) return toast("Tick at least one item");
       poForm(null, {supplier:picked.find(x => x.supplier)?.supplier || "", lines:picked.map(x => x.kind === "spool" ? {id:uid(), kind:"spool", name:x.name, color:x.color, initial:x.initial, unitCost:x.unitCost, qty:x.qty, received:0} : {id:uid(), kind:"supply", supplyId:x.supplyId, unitCost:x.unitCost, qty:x.qty, received:0})}); },
     saveFilLead:()=>{ S.settings.filLead = Math.max(1, Math.round(n($("#fl_lead").value)||7)); persist("settings"); render(); toast("Delivery time saved"); },
     newJob:()=>jobForm(), clearDone:()=>{ S.plan = S.plan.filter(j => j.status !== "done"); persist("plan"); render(); },
-    addAllSug:()=>{ planSuggestions().forEach(x => addJob({target:x.target, qty:x.qty, purpose:x.purpose, due:x.due||"", note:x.why})); persist("plan"); render(); toast("Suggestions added to the queue"); },
+    addAllSug:()=>{ planSuggestions().forEach(x => addJob({target:x.target, v:x.v||"", qty:x.qty, purpose:x.purpose, due:x.due||"", note:x.why})); persist("plan"); render(); toast("Suggestions added to the queue"); },
     calcAdd:()=>{ calcLines().push({target:S.products.find(p=>isSelling(p))?.id || S.products[0]?.id, qty:1}); render(); },
     calcOrder:()=>{ const items = calcLines().filter(l => !String(l.target).startsWith("order:") && product(l.target)).map(l => ({product:l.target, qty:n(l.qty), price:n(product(l.target).price)})); if (!items.length) return toast("Add at least one product"); orderForm(null, {items}); },
     calcPlan:()=>{ calcLines().forEach(l => { if (printTarget(l.target)) addJob({target:l.target, qty:n(l.qty), purpose:"prod"}); }); persist("plan"); filter.pt = "queue"; render(); toast("Added to the queue"); },
@@ -2501,11 +2807,11 @@ function bind(){
     copyInvite:()=>{ let l=""; try{ l=localStorage.getItem("wav-invite")||""; }catch(e){} if (l) copyText(l, "Invite link copied. Paste it in the app after adding it to your Home Screen."); }, syncOff:()=>confirmBox("Turn off sync on this device? Your data stays here, and other devices keep syncing.","Turn off",disconnectSync),
     syncConnect:()=>{ const o=$("#sy_owner").value, r=$("#sy_repo").value, t=$("#sy_token").value; if (!o.trim()||!r.trim()||!t.trim()) return toast("Fill in account, repository and token"); toast("Connecting…"); connectSync(o, r, t, $("#sy_ro").checked); },
     emptyTrash:()=>confirmBox("Permanently delete everything in the trash? This can't be undone.","Empty trash",()=>{ S.trash = S.trash.map(t => ({id:t.id, kind:t.kind, record:{id:t.record && t.record.id}, deletedAt:t.deletedAt, gone:true})); persist("trash"); render(); }),
-    saveSettings:()=>{ Object.assign(S.settings,{workspace:$("#s_ws").value.trim()||"WAV", currency:$("#s_cur").value.trim()||"SAR", hour:n($("#s_hour").value), energy:n($("#s_energy").value), wear:n($("#s_wear").value), failAllow:$("#s_fail").checked, feePct:n($("#s_fee").value), packaging:n($("#s_pack").value), targetMargin:n($("#s_tm").value)}); persist("settings"); render(); toast("Settings saved"); }
+    saveSettings:()=>{ Object.assign(S.settings,{workspace:$("#s_ws").value.trim()||"WAV", currency:$("#s_cur").value.trim()||"SAR", hour:n($("#s_hour").value), energy:n($("#s_energy").value), wear:n($("#s_wear").value), failAllow:$("#s_fail").checked, feePct:n($("#s_fee").value), packaging:n($("#s_pack").value), targetMargin:n($("#s_tm").value), designRate:n($("#s_dr").value), depositPct:n($("#s_dp").value), rushPct:n($("#s_rush").value), quoteValid:Math.max(1, Math.round(n($("#s_qv").value)||7)), roundTo:n($("#s_rt").value)||5}); persist("settings"); render(); toast("Settings saved"); }
   })[b.dataset.act]?.());
   M.querySelectorAll("[data-editp]").forEach(b => b.onclick = () => productForm(product(b.dataset.editp)));
   M.querySelectorAll("[data-viewp]").forEach(el => el.onclick = () => productView(el.dataset.viewp));
-  M.querySelectorAll("[data-print]").forEach(b => b.onclick = () => printForm(b.dataset.print, b.dataset.q));
+  M.querySelectorAll("[data-print]").forEach(b => b.onclick = () => printForm(b.dataset.print, b.dataset.q, b.dataset.v ? {v:b.dataset.v} : undefined));
   M.querySelectorAll("[data-step]").forEach(b => b.onclick = () => { const p = product(b.dataset.step); setStock(p.id, n(p.stock)+n(b.dataset.d), "Manual adjustment"); });
   M.querySelectorAll("[data-count]").forEach(i => i.onchange = () => setStock(i.dataset.count, i.value, "Count correction"));
   M.querySelectorAll("[data-vstep]").forEach(b => b.onclick = () => { const [pid, vid] = b.dataset.vstep.split("|"), p = product(pid); setStock(pid, vQty(p, vid)+n(b.dataset.d), "Manual adjustment", "", vid); });
@@ -2513,6 +2819,20 @@ function bind(){
   M.querySelectorAll("[data-adjp]").forEach(b => b.onclick = () => adjustStockForm(product(b.dataset.adjp)));
   M.querySelectorAll("[data-sell]").forEach(b => b.onclick = () => sellForm(product(b.dataset.sell)));
   M.querySelectorAll("[data-ep]").forEach(b => b.onclick = () => { filter.ep = b.dataset.ep; render(); });
+  M.querySelectorAll("[data-qedit]").forEach(b => b.onclick = () => quoteForm(S.quotes.find(q => q.id === b.dataset.qedit)));
+  M.querySelectorAll("[data-qimg]").forEach(b => b.onclick = () => quoteImage(S.quotes.find(q => q.id === b.dataset.qimg)));
+  M.querySelectorAll("[data-qacc]").forEach(b => b.onclick = () => acceptQuote(S.quotes.find(q => q.id === b.dataset.qacc)));
+  M.querySelectorAll("[data-qstatus]").forEach(sel => sel.onchange = () => { const q = S.quotes.find(x => x.id === sel.dataset.qstatus); q.status = sel.value; if (sel.value === "sent" && !q.sentAt) q.sentAt = today(); persist("quotes"); render(); });
+  M.querySelectorAll("[data-wa]").forEach(b => b.onclick = () => waForm(S.orders.find(o => o.id === b.dataset.wa)));
+  M.querySelectorAll("[data-cust]").forEach(b => b.onclick = () => customerView(b.dataset.cust));
+  const cq = $("#cq"); if (cq) cq.oninput = () => { filter.cq = cq.value; const pos = cq.selectionStart; render(); const c2 = $("#cq"); c2.focus(); c2.setSelectionRange(pos, pos); };
+  const cs = $("#cs"); if (cs) cs.onchange = () => { filter.cs = cs.value; render(); };
+  M.querySelectorAll("[data-tile]").forEach(b => b.onclick = () => tapTile(b.dataset.tile));
+  M.querySelectorAll("[data-cq]").forEach(b => b.onclick = () => { const c = cart[+b.dataset.cq]; c.qty += n(b.dataset.d); if (c.qty <= 0) cart.splice(+b.dataset.cq, 1); else { const p = product(c.product), have = c.v && hasVar(p) ? vQty(p, c.v) : n(p.stock); if (c.qty > have){ c.qty = have; toast("That's all in stock"); } } render(); });
+  const evd = $("#ev_disc"); if (evd) evd.onchange = () => { filter.evDisc = n(evd.value); render(); };
+  const evp = $("#ev_ph"); if (evp) evp.oninput = () => { filter.evPh = evp.value; };
+  M.querySelectorAll('input[name="ev_pay"]').forEach(r => r.onchange = () => { filter.evPay = r.value; });
+  M.querySelectorAll("[data-evr]").forEach(b => b.onclick = () => { const e = S.events.find(x => x.id === b.dataset.evr); modal(e.name + " · " + fmtDate(e.date), eventSummary(e) + `<div class="foot"><button class="btn" data-x>Close</button></div>`, m => m.querySelector("[data-x]").onclick = close); });
   M.querySelectorAll("[data-tagf]").forEach(b => b.onclick = () => { const k = b.dataset.tagf, t = filter.tags||[]; filter.tags = t.includes(k) ? t.filter(x => x !== k) : [...t, k]; render(); });
   M.querySelectorAll("[data-catf]").forEach(b => b.onclick = () => { filter.pcat = b.dataset.catf; filter.aud = ""; render(); });
   M.querySelectorAll("[data-audf]").forEach(b => b.onclick = () => { filter.aud = b.dataset.audf; render(); });
@@ -2527,9 +2847,9 @@ function bind(){
   M.querySelectorAll("[data-pt]").forEach(b => b.onclick = () => { filter.pt = b.dataset.pt; render(); });
   M.querySelectorAll("[data-jup],[data-jdown]").forEach(b => b.onclick = () => { const id = b.dataset.jup || b.dataset.jdown, list = openJobs(), i = list.findIndex(j => j.id === id), k = b.dataset.jup ? i-1 : i+1; if (k < 0 || k >= list.length) return;
     const a = list[i], c2 = list[k], t0 = a.sort; a.sort = c2.sort; c2.sort = t0; if (a.sort === c2.sort) a.sort += b.dataset.jup ? -0.5 : 0.5; persist("plan"); render(); });
-  M.querySelectorAll("[data-jprint]").forEach(b => b.onclick = () => { const j = S.plan.find(x => x.id === b.dataset.jprint), t = jobTarget(j); const q = t && !t.special ? Math.min(jobLeft(j), perPlate(t)) : 1; printForm(j.target, q, {job:j.id, purpose:j.purpose}); });
+  M.querySelectorAll("[data-jprint]").forEach(b => b.onclick = () => { const j = S.plan.find(x => x.id === b.dataset.jprint), t = jobTarget(j); const q = t && !t.special ? Math.min(jobLeft(j), perPlate(t)) : 1; printForm(j.target, q, {job:j.id, purpose:j.purpose, v:j.v||undefined}); });
   M.querySelectorAll("[data-jedit]").forEach(b => b.onclick = () => jobForm(S.plan.find(x => x.id === b.dataset.jedit)));
-  M.querySelectorAll("[data-sug]").forEach(b => b.onclick = () => { const x = planSuggestions()[+b.dataset.sug]; if (!x) return; addJob({target:x.target, qty:x.qty, purpose:x.purpose, due:x.due||"", note:x.why}); persist("plan"); render(); toast("Added to the queue"); });
+  M.querySelectorAll("[data-sug]").forEach(b => b.onclick = () => { const x = planSuggestions()[+b.dataset.sug]; if (!x) return; addJob({target:x.target, v:x.v||"", qty:x.qty, purpose:x.purpose, due:x.due||"", note:x.why}); persist("plan"); render(); toast("Added to the queue"); });
   M.querySelectorAll("[data-cl]").forEach(sel => sel.onchange = () => { calcLines()[+sel.dataset.cl].target = sel.value; render(); });
   M.querySelectorAll("[data-cq]").forEach(inp => inp.onchange = () => { calcLines()[+inp.dataset.cq].qty = Math.max(1, Math.round(n(inp.value))); render(); });
   M.querySelectorAll("[data-cdel]").forEach(b => b.onclick = () => { const l = calcLines(); l.splice(+b.dataset.cdel, 1); if (!l.length) filter.calc = null; render(); });
@@ -2571,11 +2891,12 @@ const QA = {
   po:["Purchase order","filament or materials",()=>poForm()], supply:["New material","magnets, chips, boxes…",()=>supplyForm()],
   job:["Plan production","add to the queue",()=>jobForm()], calc:["How long would it take?","order calculator",()=>{ filter.pt = "calc"; go("plan"); }],
   maint:["Maintenance task","printer care",()=>maintForm()], expense:["New expense","purchase or running cost",()=>expenseForm()],
+  quote:["Price a custom order","quote calculator",()=>quoteForm()],
   idea:["New idea","note it down",()=>noteForm("ideas")], lesson:["New lesson","what you learned",()=>noteForm("lessons")]
 };
-const QA_PAGE = {home:["print","sell","order","job"], stock:["sell","print","job"], orders:["order","special","sell"], reports:["sell","order"], expenses:["expense"], plan:["job","calc"],
+const QA_PAGE = {home:["print","sell","order","job"], stock:["sell","print","job"], orders:["order","quote","sell"], customers:["order","quote"], reports:["sell","order"], expenses:["expense"], plan:["job","calc"],
   printer:["maint","print"], products:["product"], prints:["print"], spools:["spool","po"], purchases:["po","supply"], notes:["idea","lesson"]};
-const QA_ALL = ["print","sell","order","special","product","spool","po","supply","job","calc","maint","expense","idea","lesson"];
+const QA_ALL = ["print","sell","order","special","quote","product","spool","po","supply","job","calc","maint","expense","idea","lesson"];
 function quickSheet(keys, title, more){
   modal(title, `<div class="sheet">${keys.map(k => `<button data-q="${k}">${QA[k][0]}<small>${QA[k][1]}</small></button>`).join("")}${more ? `<button data-q="__all" class="ghost">More…<small>every shortcut</small></button>` : ""}</div>`,
     m => m.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { close(); if (b.dataset.q === "__all") return quickSheet(QA_ALL, "Quick add", false); QA[b.dataset.q][2](); }));
