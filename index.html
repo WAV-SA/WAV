@@ -318,7 +318,7 @@ body.ro [data-count]{border-color:transparent;background:transparent}
 <script>
 (() => {
 const KEYS = ["products","spools","prints","orders","moves","fil","edits","expenses","maint","plan","supplies","smoves","pos","quotes","events","ideas","lessons","settings","trash"];
-const APP_VERSION = "2026.12.19a";
+const APP_VERSION = "2026.12.19b";
 const blank = () => ({products:[],spools:[],prints:[],orders:[],moves:[],fil:[],edits:[],expenses:[],maint:[],plan:[],supplies:[],smoves:[],pos:[],quotes:[],events:[],ideas:[],lessons:[],settings:{hour:2,energy:0.2,wear:0,failAllow:true,workspace:"WAV",currency:"SAR",feePct:0,packaging:0,targetMargin:50},trash:[]});
 let S = blank();
 let view = "home", db = null, mode = "local", loaded = false, filter = {};
@@ -1701,17 +1701,19 @@ const quoteNo = q => "Q-" + String(q.created || today()).replace(/-/g,"").slice(
 const QSTATUS = [["draft","Draft","neutral"],["sent","Sent","warn"],["accepted","Accepted","good"],["declined","Declined","bad"]];
 const addDays = (d, k) => { const x = new Date((d||today()) + "T12:00:00"); x.setDate(x.getDate() + k); return x.toISOString().slice(0,10); };
 const quoteValidTo = q => addDays(q.sentAt || q.created, n(q.validDays) || qset().validDays);
+/* New quotes are entered for ONE piece (q.perPiece); filament, print time and materials are multiplied by the pieces. Design time is for the whole order. */
+const qMult = q => q.perPiece ? Math.max(1, n(q.units)) : 1;
 function quoteCalc(q){
-  const fil = materialCost(q.est||[]), time = n(q.estMin)/60*runRate(), fr = S.settings.failAllow === false ? 0 : failRate(), fail = (fil+time)*(fr/(1-fr));
-  const design = n(q.designH) * n(q.designRate ?? qset().designRate), mats = (q.sups||[]).reduce((a,x)=>a+n(x.qty)*n(supply(x.supplyId)?.unitCost),0);
+  const k = qMult(q), fil = materialCost(q.est||[])*k, time = n(q.estMin)/60*runRate()*k, fr = S.settings.failAllow === false ? 0 : failRate(), fail = (fil+time)*(fr/(1-fr));
+  const design = n(q.designH) * n(q.designRate ?? qset().designRate), mats = (q.sups||[]).reduce((a,x)=>a+n(x.qty)*n(supply(x.supplyId)?.unitCost),0)*k;
   const pack = n(S.settings.packaging), ship = n(q.shipCost), cost = fil+time+fail+design+mats+pack+ship;
   const m = n(S.settings.targetMargin)/100, f = n(S.settings.feePct)/100, d = Math.max(0.05, 1-m-f), dif = DIFF.find(x => x[0] === q.difficulty) || DIFF[0];
   const mult = dif[2] * (q.rush ? 1 + n(qset().rushPct)/100 : 1), r = qset().roundTo, suggested = cost > 0 ? Math.ceil(cost/d*mult/r)*r : 0;
   const price = q.manual ? n(q.price) : suggested, total = price + n(q.shipCharge), fees = total*f, profit = total - cost - fees;
-  return {fil, time, fail, fr, design, mats, pack, ship, cost, mult, suggested, price, total, fees, profit, margin: total ? profit/total : 0, deposit: Math.round(total*n(q.depositPct ?? qset().depositPct)/100), perUnit: n(q.units) > 1 ? total/n(q.units) : 0};
+  return {k, fil, time, fail, fr, design, mats, pack, ship, cost, mult, suggested, price, total, fees, profit, margin: total ? profit/total : 0, deposit: Math.round(total*n(q.depositPct ?? qset().depositPct)/100), perUnit: n(q.units) > 1 ? total/n(q.units) : 0, unitCost: n(q.units) > 0 ? cost/Math.max(1, n(q.units)) : cost};
 }
 function quoteForm(q0){
-  const isNew = !q0, qs = qset(), q = q0 ? JSON.parse(JSON.stringify(q0)) : {id:uid(), created:today(), status:"draft", customer:"", contact:"", desc:"", units:1, est:[], estMin:0, designH:0, designRate:qs.designRate, sups:[], difficulty:"normal", rush:false, due:"", shipCost:0, shipCharge:0, price:0, manual:false, depositPct:qs.depositPct, validDays:qs.validDays, notes:""};
+  const isNew = !q0, qs = qset(), q = q0 ? JSON.parse(JSON.stringify(q0)) : {id:uid(), created:today(), status:"draft", customer:"", contact:"", desc:"", units:1, est:[], estMin:0, designH:0, designRate:qs.designRate, sups:[], difficulty:"normal", rush:false, due:"", shipCost:0, shipCharge:0, price:0, manual:false, perPiece:true, depositPct:qs.depositPct, validDays:qs.validDays, notes:""};
   const estRow = (e,i) => `<div class="mat" data-qe="${i}"><select data-qsp aria-label="Spool">${spoolOptions(e.spoolId)}</select><input data-qg type="number" step="0.01" min="0" value="${n(e.grams)}" aria-label="Grams"><button class="btn sm ghost" data-qedel type="button" aria-label="Remove">✕</button></div>`;
   const supRow2 = (x,i) => `<div class="mat" data-qs="${i}"><select data-qss aria-label="Material">${S.supplies.map(su => `<option value="${su.id}" ${su.id===x.supplyId?"selected":""}>${esc(su.name)} · ${money(su.unitCost)} / ${esc(su.unit||"pcs")}</option>`).join("")}</select><input data-qsq type="number" step="0.01" min="0" value="${n(x.qty)}" aria-label="Quantity"><button class="btn sm ghost" data-qsdel type="button" aria-label="Remove">✕</button></div>`;
   const known = customers();
@@ -1721,41 +1723,45 @@ function quoteForm(q0){
     <label class="f full">What the customer wants<textarea id="qt_d" placeholder="e.g. Name 'Sara' in Arabic calligraphy, 12 cm, gold and black">${esc(q.desc)}</textarea></label>
     <label class="f">Pieces<input id="qt_u" type="number" min="1" value="${n(q.units)||1}"></label>
     <label class="f">Needed by<input id="qt_due" type="date" value="${esc(q.due)}"></label>
-    <div class="full"><div class="eyebrow" style="margin:4px 0 6px">Printing (whole order)</div>${bambuDrop("qt_bb", "Fill from a Bambu Studio sliced file")}
+    <div class="full"><div class="eyebrow" style="margin:4px 0 6px">Printing · ${q.perPiece ? "for ONE piece" : "whole order"}</div>${bambuDrop("qt_bb", "Fill from a Bambu Studio sliced file")}
       <div id="qt_est" class="list" style="gap:6px;margin-top:8px">${(q.est.length ? q.est : [{spoolId:S.spools[0]?.id, grams:0}]).map(estRow).join("")}</div><button class="btn sm" id="qt_addE" type="button" style="margin-top:6px">Add colour</button></div>
-    ${durField("qt_min", q.estMin, "Print time")}
-    <label class="f">Design &amp; prep time (hours)<input id="qt_dh" type="number" step="0.25" min="0" value="${n(q.designH)}"></label>
+    ${durField("qt_min", q.estMin, q.perPiece ? "Print time for one piece" : "Print time")}
+    <label class="f">Design &amp; prep time, whole order (hours)<input id="qt_dh" type="number" step="0.25" min="0" value="${n(q.designH)}"></label>
     <label class="f">Your design rate per hour<input id="qt_dr" type="number" step="1" min="0" value="${n(q.designRate)}"></label>
-    ${S.supplies.length ? `<div class="full"><div class="eyebrow" style="margin:4px 0 6px">Other materials (whole order)</div><div id="qt_sup" class="list" style="gap:6px">${(q.sups||[]).map(supRow2).join("")}</div><button class="btn sm" id="qt_addS" type="button" style="margin-top:6px">Add material</button></div>` : ""}
+    ${S.supplies.length ? `<div class="full"><div class="eyebrow" style="margin:4px 0 6px">Other materials · ${q.perPiece ? "per piece" : "whole order"}</div><div id="qt_sup" class="list" style="gap:6px">${(q.sups||[]).map(supRow2).join("")}</div><button class="btn sm" id="qt_addS" type="button" style="margin-top:6px">Add material</button></div>` : ""}
     <div class="f full"><span>How hard is it?</span><div class="seg" role="radiogroup" aria-label="Difficulty" style="grid-template-columns:repeat(3,minmax(0,1fr))">${DIFF.map(([k,l,mu,d]) => `<label><input type="radio" name="qt_dif" value="${k}" ${q.difficulty===k?"checked":""}>${l}${mu>1?` +${Math.round((mu-1)*100)}%`:""}<small>${d}</small></label>`).join("")}</div></div>
     <label class="f check full"><input id="qt_rush" type="checkbox" ${q.rush?"checked":""}> Rush job (+${n(qs.rushPct)}%)</label>
     <label class="f">Deposit to start (%)<input id="qt_dp" type="number" min="0" max="100" step="5" value="${n(q.depositPct)}"></label>
     <label class="f">Shipping you pay<input id="qt_shp" type="number" step="0.01" min="0" value="${n(q.shipCost)}"></label>
     <label class="f">Shipping charged to customer<input id="qt_shc" type="number" step="0.01" min="0" value="${n(q.shipCharge)}"></label>
-    <label class="f">Your price (${cur()})<input id="qt_p" type="number" step="1" min="0" value="${q.manual ? n(q.price) : ""}" placeholder="suggested"><span style="font-weight:400" class="meta" id="qt_ph"></span></label>
+    <label class="f">Your price for the order (${cur()})<input id="qt_p" type="number" step="1" min="0" value="${q.manual ? n(q.price) : ""}" placeholder="leave empty to use the suggested price"><span style="font-weight:400" class="meta" id="qt_ph"></span><button type="button" class="btn sm" id="qt_use" hidden style="align-self:flex-start">Use suggested price</button></label>
     <label class="f">Valid for (days)<input id="qt_v" type="number" min="1" value="${n(q.validDays)||qs.validDays}"></label>
     <label class="f full">Notes for the customer<input id="qt_n" value="${esc(q.notes)}" placeholder="e.g. price includes one design revision"></label>
     <div class="full qcalc" id="qt_calc"></div>
   </div><div class="foot" style="flex-wrap:wrap">${isNew?"":`<button class="btn danger" id="qt_del" style="margin-right:auto">Delete</button>`}<button class="btn" data-x>Cancel</button><button class="btn" id="qt_img">Quote image</button>${q.status!=="accepted"?`<button class="btn" id="qt_acc">Accept → order</button>`:""}<button class="btn primary" id="qt_save">Save</button></div>`, m => {
     const read = () => { Object.assign(q, {customer:$("#qt_c").value.trim(), contact:$("#qt_ct").value.trim(), desc:$("#qt_d").value.trim(), units:Math.max(1, Math.round(n($("#qt_u").value))), due:$("#qt_due").value,
       est:[...m.querySelectorAll("[data-qe]")].map(r => ({spoolId:r.querySelector("[data-qsp]").value, grams:n(r.querySelector("[data-qg]").value)})).filter(e => e.grams > 0),
-      estMin:n($("#qt_min").value), designH:n($("#qt_dh").value), designRate:n($("#qt_dr").value),
+      estMin:n($("#qt_min_h").value)*60 + n($("#qt_min_m").value), designH:n($("#qt_dh").value), designRate:n($("#qt_dr").value),
       sups:[...m.querySelectorAll("[data-qs]")].map(r => ({supplyId:r.querySelector("[data-qss]").value, qty:n(r.querySelector("[data-qsq]").value)})).filter(x => x.qty > 0),
       difficulty:(m.querySelector('input[name="qt_dif"]:checked')||{}).value||"normal", rush:$("#qt_rush").checked, depositPct:n($("#qt_dp").value), shipCost:n($("#qt_shp").value), shipCharge:n($("#qt_shc").value),
       manual:$("#qt_p").value.trim() !== "", price:n($("#qt_p").value), validDays:Math.max(1, Math.round(n($("#qt_v").value)||qs.validDays)), notes:$("#qt_n").value.trim()}); };
     const calc = () => { read(); const c = quoteCalc(q), line = (l, v, sub) => `<div class="qline"><span>${l}${sub?` <span class="meta">${sub}</span>`:""}</span><span class="num">${money(v)}</span></div>`;
-      $("#qt_ph").textContent = c.suggested ? `Suggested ${money(c.suggested)}${c.mult > 1 ? ` (×${c.mult.toFixed(2)})` : ""}` : "";
-      $("#qt_calc").innerHTML = `<div class="qcost">${line("Filament", c.fil, g((q.est||[]).reduce((a,e)=>a+n(e.grams),0))+" g")}${line("Printer time", c.time, hrs(q.estMin))}${c.fail?line("Failure allowance", c.fail, Math.round(c.fr*100)+"%"):""}${c.design?line("Design & prep", c.design, g(q.designH)+" h"):""}${c.mats?line("Materials", c.mats):""}${c.pack?line("Packaging", c.pack):""}${c.ship?line("Shipping you pay", c.ship):""}
-        <div class="qline tot"><span>Your cost</span><span class="num">${money(c.cost)}</span></div></div>
+      $("#qt_ph").textContent = c.suggested ? `Suggested ${money(c.suggested)}${c.mult > 1 ? ` (×${c.mult.toFixed(2)})` : ""}` : ""; $("#qt_use").hidden = !(q.manual && c.suggested && n(q.price) !== c.suggested);
+      const gper = (q.est||[]).reduce((a,e)=>a+n(e.grams),0), xk = c.k > 1 ? ` × ${c.k} pcs` : "";
+      $("#qt_calc").innerHTML = `<div class="qcost">${line("Filament", c.fil, g(gper)+" g"+xk)}${line("Printer time", c.time, hrs(q.estMin)+xk)}${c.fail?line("Failure allowance", c.fail, Math.round(c.fr*100)+"%"):""}${c.design?line("Design & prep", c.design, g(q.designH)+" h"):""}${c.mats?line("Materials", c.mats, xk.trim()):""}${c.pack?line("Packaging", c.pack):""}${c.ship?line("Shipping you pay", c.ship):""}
+        <div class="qline tot"><span>Your cost${n(q.units) > 1 ? ` <span class="meta" style="font-weight:400">${money(c.unitCost)} a piece</span>` : ""}</span><span class="num">${money(c.cost)}</span></div></div>
         <div class="calc" style="margin-top:10px"><div>Customer pays<b>${money(c.total)}</b>${c.perUnit?`<span class="meta">${money(c.perUnit)} a piece</span>`:""}</div><div>Fees<b>${money(c.fees)}</b></div><div>Profit<b style="color:var(--${c.profit>=0?"good":"bad"})">${money(c.profit)}</b><span class="meta">${Math.round(c.margin*100)}% margin</span></div><div>Deposit<b>${money(c.deposit)}</b></div></div>
+        ${q.manual && c.suggested && n(q.price) !== c.suggested ? `<p class="meta" style="margin:8px 0 0">You typed your own price, so it stays at ${money(q.price)} when the costs change. Clear the price or tap <b>Use suggested price</b> to follow the calculation.</p>` : ""}
         ${q.manual && c.suggested && n(q.price) < c.suggested ? `<div class="alert warn" style="margin-top:10px">Below the suggested ${money(c.suggested)} for your ${n(S.settings.targetMargin)}% target margin.</div>` : ""}
         ${c.profit < 0 ? `<div class="alert bad" style="margin-top:10px">This price loses money.</div>` : ""}`; };
     const wire = () => { m.querySelectorAll("[data-qedel]").forEach(b => b.onclick = () => { b.closest("[data-qe]").remove(); calc(); }); m.querySelectorAll("[data-qsdel]").forEach(b => b.onclick = () => { b.closest("[data-qs]").remove(); calc(); }); };
     m.addEventListener("input", calc); m.addEventListener("change", calc); wire(); calc();
+    $("#qt_use").onclick = e => { e.preventDefault(); $("#qt_p").value = ""; calc(); };
     $("#qt_c").addEventListener("change", () => { const k = known.find(c => c.name === $("#qt_c").value.trim()); if (k && !$("#qt_ct").value.trim()) $("#qt_ct").value = k.contact; });
     $("#qt_addE").onclick = () => { $("#qt_est").insertAdjacentHTML("beforeend", estRow({spoolId:S.spools[0]?.id, grams:0}, Date.now())); wire(); };
     const as = $("#qt_addS"); if (as) as.onclick = () => { $("#qt_sup").insertAdjacentHTML("beforeend", supRow2({supplyId:S.supplies[0].id, qty:1}, Date.now())); wire(); calc(); };
-    wireDrop($("#qt_bb"), {purpose:"print", apply: r => { $("#qt_est").innerHTML = r.items.map((it,i) => estRow(it, i)).join(""); wire(); setDur("qt_min", r.seconds/60); if (r.units > 1) $("#qt_u").value = r.units; calc(); toast("Filled from " + r.name); }});
+    wireDrop($("#qt_bb"), {purpose:"print", apply: r => { const per = q.perPiece && r.units > 1 ? r.units : 1;
+      $("#qt_est").innerHTML = r.items.map((it,i) => estRow({...it, grams:Math.round(n(it.grams)/per*100)/100}, i)).join(""); wire(); setDur("qt_min", r.seconds/60/per); if (r.units > 1 && n($("#qt_u").value) < r.units) $("#qt_u").value = r.units; calc(); toast(per > 1 ? `Filled from ${r.name} · split into one piece of ${r.units}` : "Filled from " + r.name); }});
     const save = () => { read(); if (!q.desc){ toast("Describe what the customer wants"); $("#qt_d").focus(); return false; } const c = quoteCalc(q); q.total = c.total; q.cost = c.cost;
       const i = S.quotes.findIndex(x => x.id === q.id); if (i < 0) S.quotes.unshift(q); else S.quotes[i] = q; persist("quotes"); return true; };
     m.querySelector("[data-x]").onclick = close;
@@ -1767,7 +1773,7 @@ function quoteForm(q0){
 }
 function acceptQuote(q){
   const c = quoteCalc(q), o = {id:uid(), customer:q.customer, contact:q.contact, channel:S.settings.lastChannel||CHANNELS[0], paid:false, due:q.due, status:"new", discount:0, shipCharge:n(q.shipCharge), shipCost:n(q.shipCost), notes:q.notes||"", items:[], created:today(), kind:"special",
-    feePct:n(S.settings.feePct), packaging:n(S.settings.packaging), custom:{desc:q.desc, price:c.price, deposit:0, est:q.est||[], estMin:n(q.estMin), photo:null, quote:q.id, quotedCost:Math.round(c.cost*100)/100, design:Math.round(c.design*100)/100, mats:Math.round(c.mats*100)/100, fail:Math.round(c.fail*100)/100, units:n(q.units)||1}};
+    feePct:n(S.settings.feePct), packaging:n(S.settings.packaging), custom:{desc:q.desc, price:c.price, deposit:0, est:(q.est||[]).map(e => ({...e, grams:Math.round(n(e.grams)*c.k*100)/100})), estMin:n(q.estMin)*c.k, photo:null, quote:q.id, quotedCost:Math.round(c.cost*100)/100, design:Math.round(c.design*100)/100, mats:Math.round(c.mats*100)/100, fail:Math.round(c.fail*100)/100, units:n(q.units)||1}};
   S.orders.unshift(o); q.status = "accepted"; q.orderId = o.id; q.acceptedAt = today(); persist("orders","quotes");
   filter.o = "open"; if (view !== "orders") go("orders"); else render(); toast("Special order created from the quote"); setTimeout(() => orderForm(o), 60);
 }
@@ -1819,7 +1825,7 @@ function vQuotes(){
     const c = quoteCalc(q), st = QSTATUS.find(s => s[0] === q.status) || QSTATUS[0], expired = ["draft","sent"].includes(q.status) && quoteValidTo(q) < today(), o = q.orderId ? S.orders.find(x => x.id === q.orderId) : null;
     const act = o ? specialPrints(o) : [], actual = act.length ? act.reduce((a,x)=>a+n(x.cost),0) + n(o.custom?.design) + n(o.custom?.mats) + n(o.packaging) + n(o.shipCost) : 0;
     return `<tr><td><div class="name">${esc(q.customer||"—")}</div><div class="meta">${quoteNo(q)} · ${fmtDate(q.created)}</div></td>
-      <td><div>${esc(q.desc.slice(0,70))}${q.desc.length>70?"…":""}</div><div class="meta">${n(q.units)||1} pc · ${hrs(q.estMin)}${n(q.designH)?` · ${g(q.designH)} h design`:""}${actual?` · <span style="color:var(--${actual > c.cost*1.1 ? "bad" : "good"})">cost ${money(actual)} vs quoted ${money(c.cost)}</span>`:""}</div></td>
+      <td><div>${esc(q.desc.slice(0,70))}${q.desc.length>70?"…":""}</div><div class="meta">${n(q.units)||1} pc · ${hrs(n(q.estMin)*qMult(q))}${n(q.designH)?` · ${g(q.designH)} h design`:""}${actual?` · <span style="color:var(--${actual > c.cost*1.1 ? "bad" : "good"})">cost ${money(actual)} vs quoted ${money(c.cost)}</span>`:""}</div></td>
       <td class="r num k">${money(c.total)}</td><td class="r num" style="color:var(--${c.profit>=0?"ink":"bad"})">${money(c.profit)}</td>
       <td class="k"><select data-qstatus="${q.id}" aria-label="Status" style="width:auto" ${q.status==="accepted"?"disabled":""}>${QSTATUS.filter(s => s[0] !== "accepted" || q.status === "accepted").map(s => `<option value="${s[0]}" ${s[0]===q.status?"selected":""}>${s[1]}</option>`).join("")}</select>${expired?` <span class="pill bad">Expired</span>`:""}</td>
       <td class="r"><div class="row" style="justify-content:flex-end;flex-wrap:nowrap"><button class="btn sm ghost" data-qimg="${q.id}">Image</button><button class="btn sm ghost" data-qedit="${q.id}">Open</button>${q.status!=="accepted"?`<button class="btn sm" data-qacc="${q.id}">Accept</button>`:""}</div></td></tr>`; }).join("")}</tbody></table></div>`;
